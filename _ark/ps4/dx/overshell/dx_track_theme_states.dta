@@ -433,143 +433,44 @@
 (dxState_GemTexSelector
    (view {$this get_auto_list_view})
    (enter
-      {$this setup_confirm_actions a ("Rock Band 4" "Rock Band 4 (Beta)" "Fortnite Festival" "Rock Band 1" "Guitar Hero 2" "GH2 (Dark Strums)" "GH2 (Bright Hopos)" "GH2 (Dark Strums + Bright Hopos)")}
+      {set $tempgem FALSE}
+      {$this setup_confirm_actions a ("Rock Band 4" "Rock Band 4 (Beta)" "Fortnite Festival" "Rock Band 1" "Circular" "Guitar Hero 2")}
    )
    (SELECT_MSG
+      {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
+      {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+      {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+      {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+      {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
+      {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
+      {dx_file_delete "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+      {dx_file_delete "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+      {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
+      {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
       {local $list_data {($objId UIListCom) get_data_in_column token}}
       {switch $list_data
          ("Rock Band 4"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_delete "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
          )
          ("Rock Band 4 (Beta)"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_delete "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/rb4_proto.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/rb4_proto.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
          )
          ("Rock Band 1"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_delete "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/rb1.bmp_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
          )
+         ("Circular"
+            {set $tempgem "Circular"}
+         )
          ("Guitar Hero 2"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
-         )
-         ("GH2 (Dark Strums)"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_darkstrum.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
-         )
-         ("GH2 (Bright Hopos)"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_brighthopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
-         )
-         ("GH2 (Dark Strums + Bright Hopos)"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_darkstrum.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_brighthopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+            {set $tempgem "GH2"}
          )
          ("Fortnite Festival"
-            {dx_file_delete "ps4/track/guitar/gem_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem_normal.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
-            {dx_file_delete "ps4/track/drums/gem_drums01_util.bmp_ps4"}
-            {dx_file_delete "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
-            {dx_file_delete "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/gems/fnfestival.png_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
             {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
@@ -578,14 +479,137 @@
             {dx_file_copy "ps4/dx/custom_textures/gems/fnfestival_hopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
          )
       }
+      {if_else $tempgem
+         {$this show_state dxState_SpecialGemTexSelector}
+         {if_else {$this in_song}
+            {$this show_state dxState_InGameWarn}
+            {$this show_state dxState_TrackTheme}
+         }
+      }
+      {$this trigger_select_effects}
+   )
+   (on_cancel 
+      {$this show_state dxState_TrackTheme}
+      {$this trigger_cancel_effects}
+   )
+)
+
+;GH2/Circular, dark strums/hopos selector
+(dxState_SpecialGemTexSelector
+   (view {$this get_auto_list_view})
+   (enter
+      {$this setup_confirm_actions a ("Select Gem Type" "Standard" "Dark Strums" "Bright Hopos" "Dark Strums + Bright Hopos")}
+   )
+   (SELECT_MSG
+      {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
+      {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
+      {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
+      {local $list_data {($objId UIListCom) get_data_in_column token}}
+      {switch $list_data
+         ("Standard"
+            {if_else {== $tempgem "Circular"}
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+            }
+         )
+         ("Dark Strums"
+            {if_else {== $tempgem "Circular"}
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_darkstrum.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_darkstrum.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+            }
+         )
+         ("Bright Hopos"
+            {if_else {== $tempgem "Circular"}
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_brighthopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_brighthopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+            }
+         )
+         ("Dark Strums + Bright Hopos"
+            {if_else {== $tempgem "Circular"}
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_darkstrum.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_brighthopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.entity_ps4" "ps4/track/guitar/gem_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/circular_hopo.fbx++mesh++hopo_gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+               {do
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums01_util.bmp_ps4" "ps4/track/drums/gem_drums01_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gem_drums_highlight.bmp_ps4" "ps4/track/drums/gem_drums_highlight.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/highways/transparent.png_ps4" "ps4/track/guitar/gem_highlight_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_darkstrum.png_ps4" "ps4/track/guitar/gem_guitar_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_brighthopo.png_ps4" "ps4/track/guitar/gem_hopo_util.bmp_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2_hopo.entity_ps4" "ps4/track/guitar/gem_hopo_unlit.entity_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/gem.fbx++mesh++gem_ps4"}
+                  {dx_file_copy "ps4/dx/custom_textures/gems/gh2.fbx++mesh++gem_ps4" "ps4/track/guitar/hopo_gem.fbx++mesh++hopo_gem_ps4"}
+               }
+            }
+         )
+      }
       {if_else {$this in_song}
          {$this show_state dxState_InGameWarn}
          {$this show_state dxState_TrackTheme}
       }
       {$this trigger_select_effects}
    )
+   (LIST_FOCUS_MSG
+      {local $ui_list {$this get_ui_list }}
+      {local $list_data {$ui_list get_data_in_column token}}
+      {if {== $list_data "Select Gem Type"}
+         {$ui_list set_focus_by_data dx_index 1}
+      }
+   )
    (on_cancel 
-      {$this show_state dxState_TrackTheme}
+      {$this show_state dxState_GemTexSelector}
       {$this trigger_cancel_effects}
    )
 )
@@ -613,7 +637,7 @@
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_TrackTheme}
+      {$this show_state dxState_GemTexSelector}
       {$this trigger_cancel_effects}
    )
 )

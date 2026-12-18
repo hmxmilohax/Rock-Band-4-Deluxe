@@ -52,7 +52,7 @@ You can now return to [**Installing**](#-installing)
 
 [Python](https://www.python.org/downloads/) - For user script functionality (NOTE: 3.9 or newer is highly recommended!)
 
-[LibForge](https://github.com/mtolly/LibForge) - ForgeTool for modifying Rock Band 4 Textures
+[LibForge](https://github.com/mtolly/LibForge) - ForgeTool ([fork](https://github.com/LlysiX/LibForge/tree/rb4dx-png2tex-bitmap)) for modifying Rock Band 4 Textures
 
 [DtxCS](https://github.com/InvoxiPlayGames/DtxCS) - For serializing Rock Band dtb files
 
