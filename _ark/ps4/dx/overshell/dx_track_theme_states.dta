@@ -635,7 +635,7 @@
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_GemTexSelector}
+      {$this show_state dxState_TrackTheme}
       {$this trigger_cancel_effects}
    )
 )
