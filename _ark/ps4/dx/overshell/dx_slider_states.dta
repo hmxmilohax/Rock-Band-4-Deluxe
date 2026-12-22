@@ -693,932 +693,722 @@
    (on_cancel)
 )
 
+#define RGB_TOKENS
+(
+   {switch $gemchanged
+      ("Green"
+         {set $rgbrowh "Green Gem"}
+         {set $rgbrowr {sprintf "- R: %d +" {get_plugin_var gemcolgr}}}
+         {set $rgbrowg {sprintf "- G: %d +" {get_plugin_var gemcolgg}}}
+         {set $rgbrowb {sprintf "- B: %d +" {get_plugin_var gemcolgb}}}
+      )
+      ("Red"
+         {set $rgbrowh "Red Gem"}
+         {set $rgbrowr {sprintf "- R: %d +" {get_plugin_var gemcolrr}}}
+         {set $rgbrowg {sprintf "- G: %d +" {get_plugin_var gemcolrg}}}
+         {set $rgbrowb {sprintf "- B: %d +" {get_plugin_var gemcolrb}}}
+      )
+      ("Yellow"
+         {set $rgbrowh "Yellow Gem"}
+         {set $rgbrowr {sprintf "- R: %d +" {get_plugin_var gemcolyr}}}
+         {set $rgbrowg {sprintf "- G: %d +" {get_plugin_var gemcolyg}}}
+         {set $rgbrowb {sprintf "- B: %d +" {get_plugin_var gemcolyb}}}
+      )
+      ("Blue"
+         {set $rgbrowh "Blue Gem"}
+         {set $rgbrowr {sprintf "- R: %d +" {get_plugin_var gemcolbr}}}
+         {set $rgbrowg {sprintf "- G: %d +" {get_plugin_var gemcolbg}}}
+         {set $rgbrowb {sprintf "- B: %d +" {get_plugin_var gemcolbb}}}
+      )
+      ("Orange"
+         {set $rgbrowh "Orange Gem"}
+         {set $rgbrowr {sprintf "- R: %d +" {get_plugin_var gemcolor}}}
+         {set $rgbrowg {sprintf "- G: %d +" {get_plugin_var gemcolog}}}
+         {set $rgbrowb {sprintf "- B: %d +" {get_plugin_var gemcolob}}}
+      )
+      ("Overdrive"
+         {set $rgbrowh "Overdrive Gem"}
+         {set $rgbrowr {sprintf "- R: %d +" {get_plugin_var gemcolodr}}}
+         {set $rgbrowg {sprintf "- G: %d +" {get_plugin_var gemcolodg}}}
+         {set $rgbrowb {sprintf "- B: %d +" {get_plugin_var gemcolodb}}}
+      )
+   }
+   {set $rgbrowi {sprintf "- Interval: %dX +" $rgbint}}
+)
 #define RGB_DATA
 (
-   {switch $gemchanged
-      ("Green"
-         {switch $gemcolchanged
-            (R
-               {$this setup_confirm_actions {sprintf "Green Gem Color: %d" {get_plugin_var gemcolgr}} ("+" os_reset "-")}
-            )
-            (G
-               {$this setup_confirm_actions {sprintf "Green Gem Color: %d" {get_plugin_var gemcolgg}} ("+" os_reset "-")}
-            )
-            (B
-               {$this setup_confirm_actions {sprintf "Green Gem Color: %d" {get_plugin_var gemcolgb}} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("Red"
-         {switch $gemcolchanged
-            (R
-               {$this setup_confirm_actions {sprintf "Red Gem Color: %d" {get_plugin_var gemcolrr}} ("+" os_reset "-")}
-            )
-            (G
-               {$this setup_confirm_actions {sprintf "Red Gem Color: %d" {get_plugin_var gemcolrg}} ("+" os_reset "-")}
-            )
-            (B
-               {$this setup_confirm_actions {sprintf "Red Gem Color: %d" {get_plugin_var gemcolrb}} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("Yellow"
-         {switch $gemcolchanged
-            (R
-               {$this setup_confirm_actions {sprintf "Yellow Gem Color: %d" {get_plugin_var gemcolyr}} ("+" os_reset "-")}
-            )
-            (G
-               {$this setup_confirm_actions {sprintf "Yellow Gem Color: %d" {get_plugin_var gemcolyg}} ("+" os_reset "-")}
-            )
-            (B
-               {$this setup_confirm_actions {sprintf "Yellow Gem Color: %d" {get_plugin_var gemcolyb}} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("Blue"
-         {switch $gemcolchanged
-            (R
-               {$this setup_confirm_actions {sprintf "Blue Gem Color: %d" {get_plugin_var gemcolbr}} ("+" os_reset "-")}
-            )
-            (G
-               {$this setup_confirm_actions {sprintf "Blue Gem Color: %d" {get_plugin_var gemcolbg}} ("+" os_reset "-")}
-            )
-            (B
-               {$this setup_confirm_actions {sprintf "Blue Gem Color: %d" {get_plugin_var gemcolbb}} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("Orange"
-         {switch $gemcolchanged
-            (R
-               {$this setup_confirm_actions {sprintf "Orange Gem Color: %d" {get_plugin_var gemcolor}} ("+" os_reset "-")}
-            )
-            (G
-               {$this setup_confirm_actions {sprintf "Orange Gem Color: %d" {get_plugin_var gemcolog}} ("+" os_reset "-")}
-            )
-            (B
-               {$this setup_confirm_actions {sprintf "Orange Gem Color: %d" {get_plugin_var gemcolob}} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("Overdrive"
-         {switch $gemcolchanged
-            (R
-               {$this setup_confirm_actions {sprintf "Overdrive Gem Color: %d" {get_plugin_var gemcolodr}} ("+" os_reset "-")}
-            )
-            (G
-               {$this setup_confirm_actions {sprintf "Overdrive Gem Color: %d" {get_plugin_var gemcolodg}} ("+" os_reset "-")}
-            )
-            (B
-               {$this setup_confirm_actions {sprintf "Overdrive Gem Color: %d" {get_plugin_var gemcolodb}} ("+" os_reset "-")}
-            )
-         }
-      )
+   {set $dxsettings {array ()}}
+   RGB_TOKENS
+   {push_back $dxsettings $rgbrowh}
+   {push_back $dxsettings $rgbrowr}
+   {push_back $dxsettings $rgbrowg}
+   {push_back $dxsettings $rgbrowb}
+   {push_back $dxsettings $rgbrowi}
+   {push_back $dxsettings "Copy Color From..."}
+   {push_back $dxsettings "Copy Original Color From..."}
+   {$this setup_confirm_actions a $dxsettings}
+)
+#define RGB_INTERVAL_UP
+(
+   {switch $rgbint
+      (50 {set $rgbint 100})
+      (25 {set $rgbint 50})
+      (10 {set $rgbint 25})
+      (5 {set $rgbint 10})
+      (1 {set $rgbint 5})
    }
 )
-#define RGB_ADD
+#define RGB_INTERVAL_DOWN
 (
-   {switch $gemchanged
-      ("Green"
-         {switch $gemcolchanged
-            (R
-               {unless {> {+ {get_plugin_var gemcolgr} $rgbint} 255}
-                  {set_plugin_var gemcolgr {+ {get_plugin_var gemcolgr} $rgbint}}
-               }
-            )
-            (G
-               {unless {> {+ {get_plugin_var gemcolgg} $rgbint} 255}
-                  {set_plugin_var gemcolgg {+ {get_plugin_var gemcolgg} $rgbint}}
-               }
-            )
-            (B
-               {unless {> {+ {get_plugin_var gemcolgb} $rgbint} 255}
-                  {set_plugin_var gemcolgb {+ {get_plugin_var gemcolgb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Red"
-         {switch $gemcolchanged
-            (R
-               {unless {> {+ {get_plugin_var gemcolrr} $rgbint} 255}
-                  {set_plugin_var gemcolrr {+ {get_plugin_var gemcolrr} $rgbint}}
-               }
-            )
-            (G
-               {unless {> {+ {get_plugin_var gemcolrg} $rgbint} 255}
-                  {set_plugin_var gemcolrg {+ {get_plugin_var gemcolrg} $rgbint}}
-               }
-            )
-            (B
-               {unless {> {+ {get_plugin_var gemcolrb} $rgbint} 255}
-                  {set_plugin_var gemcolrb {+ {get_plugin_var gemcolrb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Yellow"
-         {switch $gemcolchanged
-            (R
-               {unless {> {+ {get_plugin_var gemcolyr} $rgbint} 255}
-                  {set_plugin_var gemcolyr {+ {get_plugin_var gemcolyr} $rgbint}}
-               }
-            )
-            (G
-               {unless {> {+ {get_plugin_var gemcolyg} $rgbint} 255}
-                  {set_plugin_var gemcolyg {+ {get_plugin_var gemcolyg} $rgbint}}
-               }
-            )
-            (B
-               {unless {> {+ {get_plugin_var gemcolyb} $rgbint} 255}
-                  {set_plugin_var gemcolyb {+ {get_plugin_var gemcolyb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Blue"
-         {switch $gemcolchanged
-            (R
-               {unless {> {+ {get_plugin_var gemcolbr} $rgbint} 255}
-                  {set_plugin_var gemcolbr {+ {get_plugin_var gemcolbr} $rgbint}}
-               }
-            )
-            (G
-               {unless {> {+ {get_plugin_var gemcolbg} $rgbint} 255}
-                  {set_plugin_var gemcolbg {+ {get_plugin_var gemcolbg} $rgbint}}
-               }
-            )
-            (B
-               {unless {> {+ {get_plugin_var gemcolbb} $rgbint} 255}
-                  {set_plugin_var gemcolbb {+ {get_plugin_var gemcolbb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Orange"
-         {switch $gemcolchanged
-            (R
-               {unless {> {+ {get_plugin_var gemcolor} $rgbint} 255}
-                  {set_plugin_var gemcolor {+ {get_plugin_var gemcolor} $rgbint}}
-               }
-            )
-            (G
-               {unless {> {+ {get_plugin_var gemcolog} $rgbint} 255}
-                  {set_plugin_var gemcolog {+ {get_plugin_var gemcolog} $rgbint}}
-               }
-            )
-            (B
-               {unless {> {+ {get_plugin_var gemcolob} $rgbint} 255}
-                  {set_plugin_var gemcolob {+ {get_plugin_var gemcolob} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Overdrive"
-         {switch $gemcolchanged
-            (R
-               {unless {> {+ {get_plugin_var gemcolodr} $rgbint} 255}
-                  {set_plugin_var gemcolodr {+ {get_plugin_var gemcolodr} $rgbint}}
-               }
-            )
-            (G
-               {unless {> {+ {get_plugin_var gemcolodg} $rgbint} 255}
-                  {set_plugin_var gemcolodg {+ {get_plugin_var gemcolodg} $rgbint}}
-               }
-            )
-            (B
-               {unless {> {+ {get_plugin_var gemcolob} $rgbint} 255}
-                  {set_plugin_var gemcolodb {+ {get_plugin_var gemcolodb} $rgbint}}
-               }
-            )
-         }
-      )
+   {switch $rgbint
+      (100 {set $rgbint 50})
+      (50 {set $rgbint 25})
+      (25 {set $rgbint 10})
+      (10 {set $rgbint 5})
+      (5 {set $rgbint 1})
    }
 )
-#define RGB_SUB
+#define RGB_R_ADD
 (
    {switch $gemchanged
-      ("Green"
-         {switch $gemcolchanged
-            (R
-               {unless {< {- {get_plugin_var gemcolgr} $rgbint} 0}
-                  {set_plugin_var gemcolgr {- {get_plugin_var gemcolgr} $rgbint}}
-               }
-            )
-            (G
-               {unless {< {- {get_plugin_var gemcolgg} $rgbint} 0}
-                  {set_plugin_var gemcolgg {- {get_plugin_var gemcolgg} $rgbint}}
-               }
-            )
-            (B
-               {unless {< {- {get_plugin_var gemcolgb} $rgbint} 0}
-                  {set_plugin_var gemcolgb {- {get_plugin_var gemcolgb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Red"
-         {switch $gemcolchanged
-            (R
-               {unless {< {- {get_plugin_var gemcolrr} $rgbint} 0}
-                  {set_plugin_var gemcolrr {- {get_plugin_var gemcolrr} $rgbint}}
-               }
-            )
-            (G
-               {unless {< {- {get_plugin_var gemcolrg} $rgbint} 0}
-                  {set_plugin_var gemcolrg {- {get_plugin_var gemcolrg} $rgbint}}
-               }
-            )
-            (B
-               {unless {< {- {get_plugin_var gemcolrb} $rgbint} 0}
-                  {set_plugin_var gemcolrb {- {get_plugin_var gemcolrb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Yellow"
-         {switch $gemcolchanged
-            (R
-               {unless {< {- {get_plugin_var gemcolyr} $rgbint} 0}
-                  {set_plugin_var gemcolyr {- {get_plugin_var gemcolyr} $rgbint}}
-               }
-            )
-            (G
-               {unless {< {- {get_plugin_var gemcolyg} $rgbint} 0}
-                  {set_plugin_var gemcolyg {- {get_plugin_var gemcolyg} $rgbint}}
-               }
-            )
-            (B
-               {unless {< {- {get_plugin_var gemcolyb} $rgbint} 0}
-                  {set_plugin_var gemcolyb {- {get_plugin_var gemcolyb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Blue"
-         {switch $gemcolchanged
-            (R
-               {unless {< {- {get_plugin_var gemcolbr} $rgbint} 0}
-                  {set_plugin_var gemcolbr {- {get_plugin_var gemcolbr} $rgbint}}
-               }
-            )
-            (G
-               {unless {< {- {get_plugin_var gemcolbg} $rgbint} 0}
-                  {set_plugin_var gemcolbg {- {get_plugin_var gemcolbg} $rgbint}}
-               }
-            )
-            (B
-               {unless {< {- {get_plugin_var gemcolbb} $rgbint} 0}
-                  {set_plugin_var gemcolbb {- {get_plugin_var gemcolbb} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Orange"
-         {switch $gemcolchanged
-            (R
-               {unless {< {- {get_plugin_var gemcolor} $rgbint} 0}
-                  {set_plugin_var gemcolor {- {get_plugin_var gemcolor} $rgbint}}
-               }
-            )
-            (G
-               {unless {< {- {get_plugin_var gemcolog} $rgbint} 0}
-                  {set_plugin_var gemcolog {- {get_plugin_var gemcolog} $rgbint}}
-               }
-            )
-            (B
-               {unless {< {- {get_plugin_var gemcolob} $rgbint} 0}
-                  {set_plugin_var gemcolob {- {get_plugin_var gemcolob} $rgbint}}
-               }
-            )
-         }
-      )
-      ("Overdrive"
-         {switch $gemcolchanged
-            (R
-               {unless {< {- {get_plugin_var gemcolodr} $rgbint} 0}
-                  {set_plugin_var gemcolodr {- {get_plugin_var gemcolodr} $rgbint}}
-               }
-            )
-            (G
-               {unless {< {- {get_plugin_var gemcolodg} $rgbint} 0}
-                  {set_plugin_var gemcolodg {- {get_plugin_var gemcolodg} $rgbint}}
-               }
-            )
-            (B
-               {unless {< {- {get_plugin_var gemcolodb} $rgbint} 0}
-                  {set_plugin_var gemcolodb {- {get_plugin_var gemcolodb} $rgbint}}
-               }
-            )
-         }
-      )
+      ("Green" {unless {> {+ {get_plugin_var gemcolgr} $rgbint} 255} {set_plugin_var gemcolgr {+ {get_plugin_var gemcolgr} $rgbint}}})
+      ("Red" {unless {> {+ {get_plugin_var gemcolrr} $rgbint} 255} {set_plugin_var gemcolrr {+ {get_plugin_var gemcolrr} $rgbint}}})
+      ("Yellow" {unless {> {+ {get_plugin_var gemcolyr} $rgbint} 255} {set_plugin_var gemcolyr {+ {get_plugin_var gemcolyr} $rgbint}}})
+      ("Blue" {unless {> {+ {get_plugin_var gemcolbr} $rgbint} 255} {set_plugin_var gemcolbr {+ {get_plugin_var gemcolbr} $rgbint}}})
+      ("Orange" {unless {> {+ {get_plugin_var gemcolor} $rgbint} 255} {set_plugin_var gemcolor {+ {get_plugin_var gemcolor} $rgbint}}})
+      ("Overdrive" {unless {> {+ {get_plugin_var gemcolodr} $rgbint} 255} {set_plugin_var gemcolodr {+ {get_plugin_var gemcolodr} $rgbint}}})
+   }
+)
+#define RGB_R_SUB
+(
+   {switch $gemchanged
+      ("Green" {unless {< {- {get_plugin_var gemcolgr} $rgbint} 0} {set_plugin_var gemcolgr {- {get_plugin_var gemcolgr} $rgbint}}})
+      ("Red" {unless {< {- {get_plugin_var gemcolrr} $rgbint} 0} {set_plugin_var gemcolrr {- {get_plugin_var gemcolrr} $rgbint}}})
+      ("Yellow" {unless {< {- {get_plugin_var gemcolyr} $rgbint} 0} {set_plugin_var gemcolyr {- {get_plugin_var gemcolyr} $rgbint}}})
+      ("Blue" {unless {< {- {get_plugin_var gemcolbr} $rgbint} 0} {set_plugin_var gemcolbr {- {get_plugin_var gemcolbr} $rgbint}}})
+      ("Orange" {unless {< {- {get_plugin_var gemcolor} $rgbint} 0} {set_plugin_var gemcolor {- {get_plugin_var gemcolor} $rgbint}}})
+      ("Overdrive" {unless {< {- {get_plugin_var gemcolodr} $rgbint} 0} {set_plugin_var gemcolodr {- {get_plugin_var gemcolodr} $rgbint}}})
+   }
+)
+#define RGB_G_ADD
+(
+   {switch $gemchanged
+      ("Green" {unless {> {+ {get_plugin_var gemcolgg} $rgbint} 255} {set_plugin_var gemcolgg {+ {get_plugin_var gemcolgg} $rgbint}}})
+      ("Red" {unless {> {+ {get_plugin_var gemcolrg} $rgbint} 255} {set_plugin_var gemcolrg {+ {get_plugin_var gemcolrg} $rgbint}}})
+      ("Yellow" {unless {> {+ {get_plugin_var gemcolyg} $rgbint} 255} {set_plugin_var gemcolyg {+ {get_plugin_var gemcolyg} $rgbint}}})
+      ("Blue" {unless {> {+ {get_plugin_var gemcolbg} $rgbint} 255} {set_plugin_var gemcolbg {+ {get_plugin_var gemcolbg} $rgbint}}})
+      ("Orange" {unless {> {+ {get_plugin_var gemcolog} $rgbint} 255} {set_plugin_var gemcolog {+ {get_plugin_var gemcolog} $rgbint}}})
+      ("Overdrive" {unless {> {+ {get_plugin_var gemcolodg} $rgbint} 255} {set_plugin_var gemcolodg {+ {get_plugin_var gemcolodg} $rgbint}}})
+   }
+)
+#define RGB_G_SUB
+(
+   {switch $gemchanged
+      ("Green" {unless {< {- {get_plugin_var gemcolgg} $rgbint} 0} {set_plugin_var gemcolgg {- {get_plugin_var gemcolgg} $rgbint}}})
+      ("Red" {unless {< {- {get_plugin_var gemcolrg} $rgbint} 0} {set_plugin_var gemcolrg {- {get_plugin_var gemcolrg} $rgbint}}})
+      ("Yellow" {unless {< {- {get_plugin_var gemcolyg} $rgbint} 0} {set_plugin_var gemcolyg {- {get_plugin_var gemcolyg} $rgbint}}})
+      ("Blue" {unless {< {- {get_plugin_var gemcolbg} $rgbint} 0} {set_plugin_var gemcolbg {- {get_plugin_var gemcolbg} $rgbint}}})
+      ("Orange" {unless {< {- {get_plugin_var gemcolog} $rgbint} 0} {set_plugin_var gemcolog {- {get_plugin_var gemcolog} $rgbint}}})
+      ("Overdrive" {unless {< {- {get_plugin_var gemcolodg} $rgbint} 0} {set_plugin_var gemcolodg {- {get_plugin_var gemcolodg} $rgbint}}})
+   }
+)
+#define RGB_B_ADD
+(
+   {switch $gemchanged
+      ("Green" {unless {> {+ {get_plugin_var gemcolgb} $rgbint} 255} {set_plugin_var gemcolgb {+ {get_plugin_var gemcolgb} $rgbint}}})
+      ("Red" {unless {> {+ {get_plugin_var gemcolrb} $rgbint} 255} {set_plugin_var gemcolrb {+ {get_plugin_var gemcolrb} $rgbint}}})
+      ("Yellow" {unless {> {+ {get_plugin_var gemcolyb} $rgbint} 255} {set_plugin_var gemcolyb {+ {get_plugin_var gemcolyb} $rgbint}}})
+      ("Blue" {unless {> {+ {get_plugin_var gemcolbb} $rgbint} 255} {set_plugin_var gemcolbb {+ {get_plugin_var gemcolbb} $rgbint}}})
+      ("Orange" {unless {> {+ {get_plugin_var gemcolob} $rgbint} 255} {set_plugin_var gemcolob {+ {get_plugin_var gemcolob} $rgbint}}})
+      ("Overdrive" {unless {> {+ {get_plugin_var gemcolodb} $rgbint} 255} {set_plugin_var gemcolodb {+ {get_plugin_var gemcolodb} $rgbint}}})
+   }
+)
+#define RGB_B_SUB
+(
+   {switch $gemchanged
+      ("Green" {unless {< {- {get_plugin_var gemcolgb} $rgbint} 0} {set_plugin_var gemcolgb {- {get_plugin_var gemcolgb} $rgbint}}})
+      ("Red" {unless {< {- {get_plugin_var gemcolrb} $rgbint} 0} {set_plugin_var gemcolrb {- {get_plugin_var gemcolrb} $rgbint}}})
+      ("Yellow" {unless {< {- {get_plugin_var gemcolyb} $rgbint} 0} {set_plugin_var gemcolyb {- {get_plugin_var gemcolyb} $rgbint}}})
+      ("Blue" {unless {< {- {get_plugin_var gemcolbb} $rgbint} 0} {set_plugin_var gemcolbb {- {get_plugin_var gemcolbb} $rgbint}}})
+      ("Orange" {unless {< {- {get_plugin_var gemcolob} $rgbint} 0} {set_plugin_var gemcolob {- {get_plugin_var gemcolob} $rgbint}}})
+      ("Overdrive" {unless {< {- {get_plugin_var gemcolodb} $rgbint} 0} {set_plugin_var gemcolodb {- {get_plugin_var gemcolodb} $rgbint}}})
    }
 )
 #define RGB_RESET
 (
-   {switch $gemchanged
-      ("Green"
-         {switch $gemcolchanged
-            (R
-               {set_plugin_var gemcolgr 33}
-            )
-            (G
-               {set_plugin_var gemcolgg 93}
-            )
-            (B
-               {set_plugin_var gemcolgb 2}
-            )
+   {switch $slider_type
+      (rgb_r
+         {switch $gemchanged
+            ("Green" {set_plugin_var gemcolgr 33})
+            ("Red" {set_plugin_var gemcolrr 229})
+            ("Yellow" {set_plugin_var gemcolyr 202})
+            ("Blue" {set_plugin_var gemcolbr 3})
+            ("Orange" {set_plugin_var gemcolor 190})
+            ("Overdrive" {set_plugin_var gemcolodr 193})
          }
       )
-      ("Red"
-         {switch $gemcolchanged
-            (R
-               {set_plugin_var gemcolrr 229}
-            )
-            (G
-               {set_plugin_var gemcolrg 4}
-            )
-            (B
-               {set_plugin_var gemcolrb 8}
-            )
+      (rgb_g
+         {switch $gemchanged
+            ("Green" {set_plugin_var gemcolgg 93})
+            ("Red" {set_plugin_var gemcolrg 4})
+            ("Yellow" {set_plugin_var gemcolyg 164})
+            ("Blue" {set_plugin_var gemcolbg 82})
+            ("Orange" {set_plugin_var gemcolog 48})
+            ("Overdrive" {set_plugin_var gemcolodg 176})
          }
       )
-      ("Yellow"
-         {switch $gemcolchanged
-            (R
-               {set_plugin_var gemcolyr 202}
-            )
-            (G
-               {set_plugin_var gemcolyg 164}
-            )
-            (B
-               {set_plugin_var gemcolyb 8}
-            )
-         }
-      )
-      ("Blue"
-         {switch $gemcolchanged
-            (R
-               {set_plugin_var gemcolbr 3}
-            )
-            (G
-               {set_plugin_var gemcolbg 82}
-            )
-            (B
-               {set_plugin_var gemcolbb 139}
-            )
-         }
-      )
-      ("Orange"
-         {switch $gemcolchanged
-            (R
-               {set_plugin_var gemcolor 190}
-            )
-            (G
-               {set_plugin_var gemcolog 48}
-            )
-            (B
-               {set_plugin_var gemcolob 5}
-            )
-         }
-      )
-      ("Overdrive"
-         {switch $gemcolchanged
-            (R
-               {set_plugin_var gemcolodr 193}
-            )
-            (G
-               {set_plugin_var gemcolodg 176}
-            )
-            (B
-               {set_plugin_var gemcolodb 147}
-            )
+      (rgb_b
+         {switch $gemchanged
+            ("Green" {set_plugin_var gemcolgb 2})
+            ("Red" {set_plugin_var gemcolrb 8})
+            ("Yellow" {set_plugin_var gemcolyb 8})
+            ("Blue" {set_plugin_var gemcolbb 139})
+            ("Orange" {set_plugin_var gemcolob 5})
+            ("Overdrive" {set_plugin_var gemcolodb 147})
          }
       )
    }
 )
 (dxState_RGBSlider
-   (view confirm_action) 
-   (enter 
+   (view {$this get_auto_list_view})
+   (enter
       RGB_DATA
+      {set $slider_selected FALSE}
+      {$this setup_tooltip kAction_Option os_reset} ;41 char limit
+      {$this reset_list_focus }
    )
-   (SELECT_MSG 
-      {local $list_data {($objId UIListCom) get_data_in_column token}}  
-      {switch $list_data 
-         ("+"
-            RGB_ADD
-            RGB_DATA
+   (SELECT_MSG
+      {local $list_data {($objId UIListCom) get_data_in_column token}}
+      RGB_TOKENS
+      {switch $list_data
+         ($rgbrowr
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type rgb_r}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
          )
-         (os_reset
-            RGB_RESET
-            RGB_DATA
+         ($rgbrowg
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type rgb_g}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
          )
-         ("-"
-            RGB_SUB
-            RGB_DATA
+         ($rgbrowb
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type rgb_b}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
          )
-      }
-   )
-   (on_cancel 
-      {$this show_state dxState_RGBSelect}
-      {$this trigger_cancel_effects}
-   )
-)
-
-(dxState_RGBIntervalSlider
-   (view confirm_action) 
-   (enter 
-      {$this setup_confirm_actions {sprintf "RGB Adjustment Interval: %dX" $rgbint} ("+" os_reset "-")}
-   )
-   (SELECT_MSG 
-      {local $list_data {($objId UIListCom) get_data_in_column token}}  
-      {switch $list_data 
-         ("+"
-            {switch $rgbint
-               (50
-                  {set $rgbint 100}
-               )
-               (25
-                  {set $rgbint 50}
-               )
-               (10
-                  {set $rgbint 25}
-               )
-               (5
-                  {set $rgbint 10}
-               )
-               (1
-                  {set $rgbint 5}
-               )
-            }
-            {$this setup_confirm_actions {sprintf "RGB Adjustment Interval: %dX" $rgbint} ("+" os_reset "-")}
+         ($rgbrowi
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type rgb_int}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
          )
-         (os_reset
-            {set $rgbint 1}
-            {$this setup_confirm_actions {sprintf "RGB Adjustment Interval: %dX" $rgbint} ("+" os_reset "-")}
+         ("Copy Color From..."
+            {set $copyogcolor FALSE}
+            {$this show_state dxState_GemColorCopyFrom}
          )
-         ("-"
-            {switch $rgbint
-               (100
-                  {set $rgbint 50}
-               )
-               (50
-                  {set $rgbint 25}
-               )
-               (25
-                  {set $rgbint 10}
-               )
-               (10
-                  {set $rgbint 5}
-               )
-               (5
-                  {set $rgbint 1}
-               )
-            }
-            {$this setup_confirm_actions {sprintf "RGB Adjustment Interval: %dX" $rgbint} ("+" os_reset "-")}
+         ("Copy Original Color From..."
+            {set $copyogcolor TRUE}
+            {$this show_state dxState_GemColorCopyFrom}
          )
       }
+      {$this trigger_select_effects}
    )
-   (on_cancel
-      {$this show_state dxState_RGBSelect}
-      {$this trigger_cancel_effects}
+   (LIST_FOCUS_MSG
+      {local $ui_list {$this get_ui_list }}
+      {local $list_data {$ui_list get_data_in_column token}}
+      RGB_TOKENS
+      {if_else $slider_selected
+         {if_else $setting_focus
+            {set $setting_focus FALSE}
+            {switch $slider_type
+               (rgb_r
+                  {if_else {== $list_data $rgbrowh} ;up
+                     RGB_R_ADD
+                     RGB_R_SUB
+                  }
+                  RGB_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 1}
+               )
+               (rgb_g
+                  {if_else {== $list_data $rgbrowr} ;up
+                     RGB_G_ADD
+                     RGB_G_SUB
+                  }
+                  RGB_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 2}
+               )
+               (rgb_b
+                  {if_else {== $list_data $rgbrowg} ;up
+                     RGB_B_ADD
+                     RGB_B_SUB
+                  }
+                  RGB_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 3}
+               )
+               (rgb_int
+                  {if_else {== $list_data $rgbrowb} ;up
+                     RGB_INTERVAL_UP
+                     RGB_INTERVAL_DOWN
+                  }
+                  RGB_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 4}
+               )
+            }
+         }
+         {if {== $list_data $rgbrowh}
+            {$ui_list set_focus_by_data dx_index 1}
+         }
+      }
    )
+   (UI_BUTTON_DOWN_MSG
+      {local $list_data {{$this get_ui_list} get_data_in_column token}}
+      RGB_TOKENS
+      {if_else {|| {== $action kAction_Right } {== $action kAction_Left }}
+         {do
+            {switch $list_data
+               ($rgbrowr
+                  {if_else {== $action kAction_Right } ;also up
+                     RGB_R_ADD
+                     RGB_R_SUB
+                  }
+               )
+               ($rgbrowg
+                  {if_else {== $action kAction_Right } ;also up
+                     RGB_G_ADD
+                     RGB_G_SUB
+                  }
+               )
+               ($rgbrowb
+                  {if_else {== $action kAction_Right } ;also up
+                     RGB_B_ADD
+                     RGB_B_SUB
+                  }
+               )
+               ($rgbrowi
+                  {if_else {== $action kAction_Right } ;also up
+                     RGB_INTERVAL_UP
+                     RGB_INTERVAL_DOWN
+                  }
+               )
+            }
+            RGB_DATA
+         }
+         {if_else {== $action kAction_Cancel}
+            {if_else $slider_selected
+               {do
+                  {set $slider_selected FALSE}
+                  {$this hide_tooltip}
+                  {$this trigger_cancel_effects}
+               }
+               {do
+                  {$this show_state dxState_GemColorSettings}
+                  {$this trigger_cancel_effects}
+               }
+            }
+            {if_else {== $action kAction_Option}
+               {if $slider_selected
+                  {switch $slider_type
+                     (rgb_r RGB_RESET)
+                     (rgb_g RGB_RESET)
+                     (rgb_b RGB_RESET)
+                  }
+                  RGB_DATA
+               }
+               kDataUnhandled
+            }
+         }
+      }
+   )
+   (on_cancel)
 )
 
+#define POSITION_TOKENS
+(
+   {switch $positiontype
+      ("mtv"
+         {set $posrowh "Song Title"}
+         {set $posrowx {sprintf "- X: %.1f +" $mtvposx}}
+         {set $posrowy {sprintf "- Y: %.1f +" $mtvposy}}
+         {set $posrowz {sprintf "- Z: %.1f +" $mtvposz}}
+      )
+      ("solo"
+         {set $posrowh "Solo"}
+         {set $posrowx {sprintf "- X: %.1f +" $soloposx}}
+         {set $posrowy {sprintf "- Y: %.1f +" $soloposy}}
+         {set $posrowz {sprintf "- Z: %.1f +" $soloposz}}
+      )
+      ("voxsolo"
+         {set $posrowh "Tambourine Percentage"}
+         {set $posrowx {sprintf "- X: %.1f +" $voxsoloposx}}
+         {set $posrowy {sprintf "- Y: %.1f +" $voxsoloposy}}
+         {set $posrowz {sprintf "- Z: %.1f +" $voxsoloposz}}
+      )
+      ("score"
+         {set $posrowh "Score"}
+         {set $posrowx {sprintf "- X: %.1f +" $scoreposx}}
+         {set $posrowy {sprintf "- Y: %.1f +" $scoreposy}}
+         {set $posrowz {sprintf "- Z: %.1f +" $scoreposz}}
+      )
+      ("countdown"
+         {set $posrowh "Countdown"}
+         {set $posrowx {sprintf "- X: %.1f +" $countdownposx}}
+         {set $posrowy {sprintf "- Y: %.1f +" $countdownposy}}
+         {set $posrowz {sprintf "- Z: %.1f +" $countdownposz}}
+      )
+      ("voxcountdown"
+         {set $posrowh "Vocals Countdown"}
+         {set $posrowx {sprintf "- X: %.1f +" $voxcountdownposx}}
+         {set $posrowy {sprintf "- Y: %.1f +" $voxcountdownposy}}
+         {set $posrowz {sprintf "- Z: %.1f +" $voxcountdownposz}}
+      )
+   }
+   {set $posrowi {sprintf "- Interval: %.2fX +" $posint}}
+)
 #define POSITION_DATA
 (
-   {switch $positiontype
-      ("mtv"
-         {switch $positionchanged
-            (X
-               {$this setup_confirm_actions {sprintf "Song Title X Position: %.1f" $mtvposx} ("+" os_reset "-")}
-            )
-            (Y
-               {$this setup_confirm_actions {sprintf "Song Title Y Position: %.1f" $mtvposy} ("+" os_reset "-")}
-            )
-            (Z
-               {$this setup_confirm_actions {sprintf "Song Title Z Position: %.1f" $mtvposz} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("solo"
-         {switch $positionchanged
-            (X
-               {$this setup_confirm_actions {sprintf "Solo X Position: %.1f" $soloposx} ("+" os_reset "-")}
-            )
-            (Y
-               {$this setup_confirm_actions {sprintf "Solo Y Position: %.1f" $soloposy} ("+" os_reset "-")}
-            )
-            (Z
-               {$this setup_confirm_actions {sprintf "Solo Z Position: %.1f" $soloposz} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("voxsolo"
-         {switch $positionchanged
-            (X
-               {$this setup_confirm_actions {sprintf "Tambourine Percentage X Position: %.1f" $voxsoloposx} ("+" os_reset "-")}
-            )
-            (Y
-               {$this setup_confirm_actions {sprintf "Tambourine Percentage Y Position: %.1f" $voxsoloposy} ("+" os_reset "-")}
-            )
-            (Z
-               {$this setup_confirm_actions {sprintf "Tambourine Percentage Z Position: %.1f" $voxsoloposz} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("score"
-         {switch $positionchanged
-            (X
-               {$this setup_confirm_actions {sprintf "Score X Position: %.1f" $scoreposx} ("+" os_reset "-")}
-            )
-            (Y
-               {$this setup_confirm_actions {sprintf "Score Y Position: %.1f" $scoreposy} ("+" os_reset "-")}
-            )
-            (Z
-               {$this setup_confirm_actions {sprintf "Score Z Position: %.1f" $scoreposz} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("countdown"
-         {switch $positionchanged
-            (X
-               {$this setup_confirm_actions {sprintf "Countdown X Position: %.1f" $countdownposx} ("+" os_reset "-")}
-            )
-            (Y
-               {$this setup_confirm_actions {sprintf "Countdown Y Position: %.1f" $countdownposy} ("+" os_reset "-")}
-            )
-            (Z
-               {$this setup_confirm_actions {sprintf "Countdown Z Position: %.1f" $countdownposz} ("+" os_reset "-")}
-            )
-         }
-      )
-      ("voxcountdown"
-         {switch $positionchanged
-            (X
-               {$this setup_confirm_actions {sprintf "Vocals Countdown X Position: %.1f" $voxcountdownposx} ("+" os_reset "-")}
-            )
-            (Y
-               {$this setup_confirm_actions {sprintf "Vocals Countdown Y Position: %.1f" $voxcountdownposy} ("+" os_reset "-")}
-            )
-            (Z
-               {$this setup_confirm_actions {sprintf "Vocals Countdown Z Position: %.1f" $voxcountdownposz} ("+" os_reset "-")}
-            )
-         }
-      )
+   {set $dxsettings {array ()}}
+   POSITION_TOKENS
+   {push_back $dxsettings $posrowh}
+   {push_back $dxsettings $posrowx}
+   {push_back $dxsettings $posrowy}
+   {push_back $dxsettings $posrowz}
+   {push_back $dxsettings $posrowi}
+   {if_else {== $positiontype "mtv"}
+      {push_back $dxsettings "Presets"}
+      {push_back $dxsettings "  "}
+   }
+   {$this setup_confirm_actions a $dxsettings}
+)
+#define POSITION_INTERVAL_UP
+(
+   {switch $posint
+      (50 {set $posint 100})
+      (25 {set $posint 50})
+      (10 {set $posint 25})
+      (5 {set $posint 10})
+      (1 {set $posint 5})
+      (0.5 {set $posint 1})
+      (0.25 {set $posint 0.5})
    }
 )
-#define POSITION_ADD
+#define POSITION_INTERVAL_DOWN
 (
-   {switch $positiontype
-      ("mtv"
-         {switch $positionchanged
-            (X
-               {set $mtvposx {+ $mtvposx $posint}}
-            )
-            (Y
-               {set $mtvposy {+ $mtvposy $posint}}
-            )
-            (Z
-               {set $mtvposz {+ $mtvposz $posint}}
-            )
-         }
-      )
-      ("solo"
-         {switch $positionchanged
-            (X
-               {set $soloposx {+ $soloposx $posint}}
-            )
-            (Y
-               {set $soloposy {+ $soloposy $posint}}
-            )
-            (Z
-               {set $soloposz {+ $soloposz $posint}}
-            )
-         }
-      )
-      ("voxsolo"
-         {switch $positionchanged
-            (X
-               {set $voxsoloposx {+ $voxsoloposx $posint}}
-            )
-            (Y
-               {set $voxsoloposy {+ $voxsoloposy $posint}}
-            )
-            (Z
-               {set $voxsoloposz {+ $voxsoloposz $posint}}
-            )
-         }
-      )
-      ("score"
-         {switch $positionchanged
-            (X
-               {set $scoreposx {+ $scoreposx $posint}}
-            )
-            (Y
-               {set $scoreposy {+ $scoreposy $posint}}
-            )
-            (Z
-               {set $scoreposz {+ $scoreposz $posint}}
-            )
-         }
-      )
-      ("countdown"
-         {switch $positionchanged
-            (X
-               {set $countdownposx {+ $countdownposx $posint}}
-            )
-            (Y
-               {set $countdownposy {+ $countdownposy $posint}}
-            )
-            (Z
-               {set $countdownposz {+ $countdownposz $posint}}
-            )
-         }
-      )
-      ("voxcountdown"
-         {switch $positionchanged
-            (X
-               {set $voxcountdownposx {+ $voxcountdownposx $posint}}
-            )
-            (Y
-               {set $voxcountdownposy {+ $voxcountdownposy $posint}}
-            )
-            (Z
-               {set $voxcountdownposz {+ $voxcountdownposz $posint}}
-            )
-         }
-      )
+   {switch $posint
+      (100 {set $posint 50})
+      (50 {set $posint 25})
+      (25 {set $posint 10})
+      (10 {set $posint 5})
+      (5 {set $posint 1})
+      (1 {set $posint 0.5})
+      (0.5 {set $posint 0.25})
    }
 )
-#define POSITION_SUB
+#define POSITION_X_ADD
 (
    {switch $positiontype
-      ("mtv"
-         {switch $positionchanged
-            (X
-               {set $mtvposx {- $mtvposx $posint}}
-            )
-            (Y
-               {set $mtvposy {- $mtvposy $posint}}
-            )
-            (Z
-               {set $mtvposz {- $mtvposz $posint}}
-            )
-         }
-      )
-      ("solo"
-         {switch $positionchanged
-            (X
-               {set $soloposx {- $soloposx $posint}}
-            )
-            (Y
-               {set $soloposy {- $soloposy $posint}}
-            )
-            (Z
-               {set $soloposz {- $soloposz $posint}}
-            )
-         }
-      )
-      ("voxsolo"
-         {switch $positionchanged
-            (X
-               {set $voxsoloposx {- $voxsoloposx $posint}}
-            )
-            (Y
-               {set $voxsoloposy {- $voxsoloposy $posint}}
-            )
-            (Z
-               {set $voxsoloposz {- $voxsoloposz $posint}}
-            )
-         }
-      )
-      ("score"
-         {switch $positionchanged
-            (X
-               {set $scoreposx {- $scoreposx $posint}}
-            )
-            (Y
-               {set $scoreposy {- $scoreposy $posint}}
-            )
-            (Z
-               {set $scoreposz {- $scoreposz $posint}}
-            )
-         }
-      )
-      ("countdown"
-         {switch $positionchanged
-            (X
-               {set $countdownposx {- $countdownposx $posint}}
-            )
-            (Y
-               {set $countdownposy {- $countdownposy $posint}}
-            )
-            (Z
-               {set $countdownposz {- $countdownposz $posint}}
-            )
-         }
-      )
-      ("voxcountdown"
-         {switch $positionchanged
-            (X
-               {set $voxcountdownposx {- $voxcountdownposx $posint}}
-            )
-            (Y
-               {set $voxcountdownposy {- $voxcountdownposy $posint}}
-            )
-            (Z
-               {set $voxcountdownposz {- $voxcountdownposz $posint}}
-            )
-         }
-      )
+      ("mtv" {set $mtvposx {+ $mtvposx $posint}})
+      ("solo" {set $soloposx {+ $soloposx $posint}})
+      ("voxsolo" {set $voxsoloposx {+ $voxsoloposx $posint}})
+      ("score" {set $scoreposx {+ $scoreposx $posint}})
+      ("countdown" {set $countdownposx {+ $countdownposx $posint}})
+      ("voxcountdown" {set $voxcountdownposx {+ $voxcountdownposx $posint}})
+   }
+)
+#define POSITION_X_SUB
+(
+   {switch $positiontype
+      ("mtv" {set $mtvposx {- $mtvposx $posint}})
+      ("solo" {set $soloposx {- $soloposx $posint}})
+      ("voxsolo" {set $voxsoloposx {- $voxsoloposx $posint}})
+      ("score" {set $scoreposx {- $scoreposx $posint}})
+      ("countdown" {set $countdownposx {- $countdownposx $posint}})
+      ("voxcountdown" {set $voxcountdownposx {- $voxcountdownposx $posint}})
+   }
+)
+#define POSITION_Y_ADD
+(
+   {switch $positiontype
+      ("mtv" {set $mtvposy {+ $mtvposy $posint}})
+      ("solo" {set $soloposy {+ $soloposy $posint}})
+      ("voxsolo" {set $voxsoloposy {+ $voxsoloposy $posint}})
+      ("score" {set $scoreposy {+ $scoreposy $posint}})
+      ("countdown" {set $countdownposy {+ $countdownposy $posint}})
+      ("voxcountdown" {set $voxcountdownposy {+ $voxcountdownposy $posint}})
+   }
+)
+#define POSITION_Y_SUB
+(
+   {switch $positiontype
+      ("mtv" {set $mtvposy {- $mtvposy $posint}})
+      ("solo" {set $soloposy {- $soloposy $posint}})
+      ("voxsolo" {set $voxsoloposy {- $voxsoloposy $posint}})
+      ("score" {set $scoreposy {- $scoreposy $posint}})
+      ("countdown" {set $countdownposy {- $countdownposy $posint}})
+      ("voxcountdown" {set $voxcountdownposy {- $voxcountdownposy $posint}})
+   }
+)
+#define POSITION_Z_ADD
+(
+   {switch $positiontype
+      ("mtv" {set $mtvposz {+ $mtvposz $posint}})
+      ("solo" {set $soloposz {+ $soloposz $posint}})
+      ("voxsolo" {set $voxsoloposz {+ $voxsoloposz $posint}})
+      ("score" {set $scoreposz {+ $scoreposz $posint}})
+      ("countdown" {set $countdownposz {+ $countdownposz $posint}})
+      ("voxcountdown" {set $voxcountdownposz {+ $voxcountdownposz $posint}})
+   }
+)
+#define POSITION_Z_SUB
+(
+   {switch $positiontype
+      ("mtv" {set $mtvposz {- $mtvposz $posint}})
+      ("solo" {set $soloposz {- $soloposz $posint}})
+      ("voxsolo" {set $voxsoloposz {- $voxsoloposz $posint}})
+      ("score" {set $scoreposz {- $scoreposz $posint}})
+      ("countdown" {set $countdownposz {- $countdownposz $posint}})
+      ("voxcountdown" {set $voxcountdownposz {- $voxcountdownposz $posint}})
    }
 )
 #define POSITION_RESET
 (
-   {switch $positiontype
-      ("mtv"
-         {switch $positionchanged
-            (X
-               {set $mtvposx 0.0}
-            )
-            (Y
-               {set $mtvposy 5.5}
-            )
-            (Z
-               {set $mtvposz 0.0}
-            )
+   {switch $slider_type
+      (pos_x
+         {switch $positiontype
+            ("mtv" {set $mtvposx 0.0})
+            ("solo" {set $soloposx -19.5})
+            ("voxsolo" {set $voxsoloposx -320.0})
+            ("score" {set $scoreposx 81.5})
+            ("countdown" {set $countdownposx 0.0})
+            ("voxcountdown" {set $voxcountdownposx 0.0})
          }
       )
-      ("solo"
-         {switch $positionchanged
-            (X
-               {set $soloposx -19.5}
-            )
-            (Y
-               {set $soloposy 50.0}
-            )
-            (Z
-               {set $soloposz -9.0}
-            )
+      (pos_y
+         {switch $positiontype
+            ("mtv" {set $mtvposy 5.5})
+            ("solo" {set $soloposy 50.0})
+            ("voxsolo" {set $voxsoloposy 25.0})
+            ("score" {set $scoreposy 22.5})
+            ("countdown" {set $countdownposy 0.0})
+            ("voxcountdown" {set $voxcountdownposy 250.0})
          }
       )
-      ("voxsolo"
-         {switch $positionchanged
-            (X
-               {set $voxsoloposx -320.0}
-            )
-            (Y
-               {set $voxsoloposy 25.0}
-            )
-            (Z
-               {set $voxsoloposz 10.0}
-            )
-         }
-      )
-      ("score"
-         {switch $positionchanged
-            (X
-               {set $scoreposx 81.5}
-            )
-            (Y
-               {set $scoreposy 22.5}
-            )
-            (Z
-               {set $scoreposz 10.0}
-            )
-         }
-      )
-      ("countdown"
-         {switch $positionchanged
-            (X
-               {set $countdownposx 0.0}
-            )
-            (Y
-               {set $countdownposy 0.0}
-            )
-            (Z
-               {set $countdownposz 0.0}
-            )
-         }
-      )
-      ("voxcountdown"
-         {switch $positionchanged
-            (X
-               {set $voxcountdownposx 0.0}
-            )
-            (Y
-               {set $voxcountdownposy 250.0}
-            )
-            (Z
-               {set $voxcountdownposz 50.0}
-            )
+      (pos_z
+         {switch $positiontype
+            ("mtv" {set $mtvposz 0.0})
+            ("solo" {set $soloposz -9.0})
+            ("voxsolo" {set $voxsoloposz 10.0})
+            ("score" {set $scoreposz 10.0})
+            ("countdown" {set $countdownposz 0.0})
+            ("voxcountdown" {set $voxcountdownposz 50.0})
          }
       )
    }
 )
-(dxState_PositionSlider
-   (view confirm_action) 
-   (enter 
-      POSITION_DATA
-   )
-   (SELECT_MSG 
-      {local $list_data {($objId UIListCom) get_data_in_column token}}  
-      {switch $list_data 
-         ("+"
-            POSITION_ADD
-            POSITION_DATA
-         )
-         (os_reset
-            POSITION_RESET
-            POSITION_DATA
-         )
-         ("-"
-            POSITION_SUB
-            POSITION_DATA
-         )
-      }
-   )
-   (on_cancel
-      {if_else {== $positiontype "mtv"}
-         {$this show_state dxState_SongTitlePosition}
-         {$this show_state dxState_HUDPosition}
-      }
-      {$this trigger_cancel_effects}
-   )
+#define HUD_POSITION_SAVE
+(
+   {switch $positiontype
+      ("score"
+         {if {! {dx_file_exists "ps4/ui/game/hud0.scene_ps4"}}
+            {write_score_file $scoreposx $scoreposz $scoreposy $micwarn}
+         }
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/scoreposx.dta" {array ($scoreposx)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/scoreposy.dta" {array ($scoreposy)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/scoreposz.dta" {array ($scoreposz)}}
+      )
+      ("countdown"
+         {write_countdown_file $countdownposx $countdownposz $countdownposy}
+         {write_vox_countdown_file {- $voxcountdownposx $countdownposx} {- $voxcountdownposz $countdownposz} {- $voxcountdownposy $countdownposy}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/countdownposx.dta" {array ($countdownposx)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/countdownposy.dta" {array ($countdownposy)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/countdownposz.dta" {array ($countdownposz)}}
+      )
+      ("voxcountdown"
+         {write_vox_countdown_file {- $voxcountdownposx $countdownposx} {- $voxcountdownposz $countdownposz} {- $voxcountdownposy $countdownposy}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/voxcountdownposx.dta" {array ($voxcountdownposx)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/voxcountdownposy.dta" {array ($voxcountdownposy)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/voxcountdownposz.dta" {array ($voxcountdownposz)}}
+      )
+      ("solo"
+         {write_solo_file $soloposx $soloposz $soloposy}
+         {write_vox_solo_file {- $voxsoloposx {- $soloposx -19.5}} {- $voxsoloposz {- $soloposz -9.0}} {- $voxsoloposy {- $soloposy 50.0}}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/soloposx.dta" {array ($soloposx)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/soloposy.dta" {array ($soloposy)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/soloposz.dta" {array ($soloposz)}}
+      )
+      ("voxsolo"
+         {write_vox_solo_file {- $voxsoloposx {- $soloposx -19.5}} {- $voxsoloposz {- $soloposz -9.0}} {- $voxsoloposy {- $soloposy 50.0}}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/voxsoloposx.dta" {array ($voxsoloposx)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/voxsoloposy.dta" {array ($voxsoloposy)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/voxsoloposz.dta" {array ($voxsoloposz)}}
+      )
+      ("mtv"
+         {write_mtv_file $mtvposx $mtvposz $mtvposy {|| {get_plugin_var albumtxt} {get_plugin_var genretxt} {get_plugin_var origintxt}} $songtitle}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/mtvposx.dta" {array ($mtvposx)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/mtvposy.dta" {array ($mtvposy)}}
+         {write_file "data:/GoldHEN/RB4DX/settings/visuals/positions/mtvposz.dta" {array ($mtvposz)}}
+      )
+   }
 )
-
-(dxState_PositionIntervalSlider
-   (view confirm_action) 
-   (enter 
-      {$this setup_confirm_actions {sprintf "Position Adjustment Interval: %.2fX" $posint} ("+" os_reset "-")}
+(dxState_PositionSlider
+   (view {$this get_auto_list_view})
+   (enter
+      POSITION_DATA
+      {set $slider_selected FALSE}
+      {$this setup_tooltip kAction_Option os_reset} ;41 char limit
+      {$this reset_list_focus }
    )
-   (SELECT_MSG 
-      {local $list_data {($objId UIListCom) get_data_in_column token}}  
-      {switch $list_data 
-         ("+"
-            {switch $posint
-               (50
-                  {set $posint 100}
-               )
-               (25
-                  {set $posint 50}
-               )
-               (10
-                  {set $posint 25}
-               )
-               (5
-                  {set $posint 10}
-               )
-               (1
-                  {set $posint 5}
-               )
-               (0.5
-                  {set $posint 1}
-               )
-               (0.25
-                  {set $posint 0.5}
-               )
-            }
-            {$this setup_confirm_actions {sprintf "Position Adjustment Interval: %.2fX" $posint} ("+" os_reset "-")}
+   (SELECT_MSG
+      {local $list_data {($objId UIListCom) get_data_in_column token}}
+      POSITION_TOKENS
+      {switch $list_data
+         ($posrowx
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type pos_x}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
          )
-         (os_reset
-            {set $posint 0.5}
-            {$this setup_confirm_actions {sprintf "Position Adjustment Interval: %.2fX" $posint} ("+" os_reset "-")}
+         ($posrowy
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type pos_y}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
          )
-         ("-"
-            {switch $posint
-               (100
-                  {set $posint 50}
-               )
-               (50
-                  {set $posint 25}
-               )
-               (25
-                  {set $posint 10}
-               )
-               (10
-                  {set $posint 5}
-               )
-               (5
-                  {set $posint 1}
-               )
-               (1
-                  {set $posint 0.5}
-               )
-               (0.5
-                  {set $posint 0.25}
-               )
-            }
-            {$this setup_confirm_actions {sprintf "Position Adjustment Interval: %.2fX" $posint} ("+" os_reset "-")}
+         ($posrowz
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type pos_z}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
+         )
+         ($posrowi
+            {set $slider_selected {! $slider_selected}}
+            {set $slider_type pos_int}
+            {if_else $slider_selected {$this show_tooltip} {$this hide_tooltip}}
+         )
+         ("Presets"
+            {$this show_state dxState_SongTitlePositionPreset}
          )
       }
+      {$this trigger_select_effects}
    )
-   (on_cancel
-      {if_else {== $positiontype "mtv"}
-         {$this show_state dxState_SongTitlePosition}
-         {$this show_state dxState_HUDPosition}
+   (LIST_FOCUS_MSG
+      {local $ui_list {$this get_ui_list }}
+      {local $list_data {$ui_list get_data_in_column token}}
+      POSITION_TOKENS
+      {if_else $slider_selected
+         {if_else $setting_focus
+            {set $setting_focus FALSE}
+            {switch $slider_type
+               (pos_x
+                  {if_else {== $list_data $posrowh} ;up
+                     POSITION_X_ADD
+                     POSITION_X_SUB
+                  }
+                  POSITION_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 1}
+               )
+               (pos_y
+                  {if_else {== $list_data $posrowx} ;up
+                     POSITION_Y_ADD
+                     POSITION_Y_SUB
+                  }
+                  POSITION_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 2}
+               )
+               (pos_z
+                  {if_else {== $list_data $posrowy} ;up
+                     POSITION_Z_ADD
+                     POSITION_Z_SUB
+                  }
+                  POSITION_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 3}
+               )
+               (pos_int
+                  {if_else {== $list_data $posrowz} ;up
+                     POSITION_INTERVAL_UP
+                     POSITION_INTERVAL_DOWN
+                  }
+                  POSITION_DATA
+                  {set $setting_focus TRUE}
+                  {$ui_list set_focus_by_data dx_index 4}
+               )
+            }
+         }
+         {do
+            {if {== $list_data $posrowh}
+               {$ui_list set_focus_by_data dx_index 1}
+            }
+            {if {== $list_data "  "}
+               {$ui_list set_focus_by_data dx_index 4}
+            }
+         }
       }
-      {$this trigger_cancel_effects}
    )
+   (UI_BUTTON_DOWN_MSG
+      {local $list_data {{$this get_ui_list} get_data_in_column token}}
+      POSITION_TOKENS
+      {if_else {|| {== $action kAction_Right } {== $action kAction_Left }}
+         {do
+            {switch $list_data
+               ($posrowx
+                  {if_else {== $action kAction_Right } ;also up
+                     POSITION_X_ADD
+                     POSITION_X_SUB
+                  }
+               )
+               ($posrowy
+                  {if_else {== $action kAction_Right } ;also up
+                     POSITION_Y_ADD
+                     POSITION_Y_SUB
+                  }
+               )
+               ($posrowz
+                  {if_else {== $action kAction_Right } ;also up
+                     POSITION_Z_ADD
+                     POSITION_Z_SUB
+                  }
+               )
+               ($posrowi
+                  {if_else {== $action kAction_Right } ;also up
+                     POSITION_INTERVAL_UP
+                     POSITION_INTERVAL_DOWN
+                  }
+               )
+            }
+            POSITION_DATA
+         }
+         {if_else {== $action kAction_Cancel}
+            {if_else $slider_selected
+               {do
+                  {set $slider_selected FALSE}
+                  {$this hide_tooltip}
+                  {$this trigger_cancel_effects}
+               }
+               {do
+                  HUD_POSITION_SAVE
+                  {if_else {== $positiontype "mtv"}
+                     {$this show_state dxState_MTVElements}
+                     {$this show_state dxState_HUDElements}
+                  }
+                  {set $positiontype FALSE}
+                  {$this trigger_cancel_effects}
+               }
+            }
+            {if_else {== $action kAction_Option}
+               {if $slider_selected
+                  {switch $slider_type
+                     (pos_x POSITION_RESET)
+                     (pos_y POSITION_RESET)
+                     (pos_z POSITION_RESET)
+                  }
+                  POSITION_DATA
+               }
+               kDataUnhandled
+            }
+         }
+      }
+   )
+   (on_cancel)
 )

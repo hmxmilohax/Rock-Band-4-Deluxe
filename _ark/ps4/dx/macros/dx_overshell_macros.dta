@@ -163,416 +163,212 @@
    {replace_byte "/data/GoldHEN/RB4DX/ps4/track/smasher/kick_drum_smasher_unlit.entity_ps4" 34856 107}
 )
 
+#define GEM_COPY_R
+(
+   {switch $gemcopy
+      ("Green"
+         {get_plugin_var gemcolgr}
+      )
+      ("Red"
+         {get_plugin_var gemcolrr}
+      )
+      ("Yellow"
+         {get_plugin_var gemcolyr}
+      )
+      ("Blue"
+         {get_plugin_var gemcolbr}
+      )
+      ("Orange"
+         {get_plugin_var gemcolor}
+      )
+      ("Overdrive"
+         {get_plugin_var gemcolodr}
+      )
+   }
+)
+#define GEM_COPY_G
+(
+   {switch $gemcopy
+      ("Green"
+         {get_plugin_var gemcolgg}
+      )
+      ("Red"
+         {get_plugin_var gemcolrg}
+      )
+      ("Yellow"
+         {get_plugin_var gemcolyg}
+      )
+      ("Blue"
+         {get_plugin_var gemcolbg}
+      )
+      ("Orange"
+         {get_plugin_var gemcolog}
+      )
+      ("Overdrive"
+         {get_plugin_var gemcolodg}
+      )
+   }
+)
+#define GEM_COPY_B
+(
+   {switch $gemcopy
+      ("Green"
+         {get_plugin_var gemcolgb}
+      )
+      ("Red"
+         {get_plugin_var gemcolrb}
+      )
+      ("Yellow"
+         {get_plugin_var gemcolyb}
+      )
+      ("Blue"
+         {get_plugin_var gemcolbb}
+      )
+      ("Orange"
+         {get_plugin_var gemcolob}
+      )
+      ("Overdrive"
+         {get_plugin_var gemcolodb}
+      )
+   }
+)
 #define COPY_GEM_COLORS
 (
    {switch $gemchanged
       ("Green"
-         {set_plugin_var gemcolgr
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgr}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrr}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyr}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbr}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolor}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodr}
-               )
-            }
-         }
-         {set_plugin_var gemcolgg
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgg}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrg}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyg}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbg}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolog}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodg}
-               )
-            }
-         }
-         {set_plugin_var gemcolgb
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgb}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrb}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyb}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbb}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolob}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodb}
-               )
-            }
-         }
+         {set_plugin_var gemcolgr GEM_COPY_R}
+         {set_plugin_var gemcolgg GEM_COPY_G}
+         {set_plugin_var gemcolgb GEM_COPY_B}
       )
       ("Red"
-         {set_plugin_var gemcolrr
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgr}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrr}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyr}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbr}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolor}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodr}
-               )
-            }
-         }
-         {set_plugin_var gemcolrg
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgg}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrg}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyg}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbg}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolog}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodg}
-               )
-            }
-         }
-         {set_plugin_var gemcolrb
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgb}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrb}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyb}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbb}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolob}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodb}
-               )
-            }
-         }
+         {set_plugin_var gemcolrr GEM_COPY_R}
+         {set_plugin_var gemcolrg GEM_COPY_G}
+         {set_plugin_var gemcolrb GEM_COPY_B}
       )
       ("Yellow"
-         {set_plugin_var gemcolyr
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgr}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrr}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyr}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbr}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolor}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodr}
-               )
-            }
-         }
-         {set_plugin_var gemcolyg
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgg}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrg}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyg}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbg}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolog}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodg}
-               )
-            }
-         }
-         {set_plugin_var gemcolyb
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgb}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrb}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyb}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbb}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolob}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodb}
-               )
-            }
-         }
+         {set_plugin_var gemcolyr GEM_COPY_R}
+         {set_plugin_var gemcolyg GEM_COPY_G}
+         {set_plugin_var gemcolyb GEM_COPY_B}
       )
       ("Blue"
-         {set_plugin_var gemcolbr
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgr}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrr}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyr}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbr}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolor}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodr}
-               )
-            }
-         }
-         {set_plugin_var gemcolbg
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgg}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrg}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyg}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbg}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolog}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodg}
-               )
-            }
-         }
-         {set_plugin_var gemcolbb
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgb}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrb}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyb}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbb}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolob}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodb}
-               )
-            }
-         }
+         {set_plugin_var gemcolbr GEM_COPY_R}
+         {set_plugin_var gemcolbg GEM_COPY_G}
+         {set_plugin_var gemcolbb GEM_COPY_B}
       )
       ("Orange"
-         {set_plugin_var gemcolor
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgr}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrr}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyr}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbr}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolor}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodr}
-               )
-            }
-         }
-         {set_plugin_var gemcolog
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgg}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrg}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyg}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbg}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolog}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodg}
-               )
-            }
-         }
-         {set_plugin_var gemcolob
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgb}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrb}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyb}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbb}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolob}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodb}
-               )
-            }
-         }
+         {set_plugin_var gemcolor GEM_COPY_R}
+         {set_plugin_var gemcolog GEM_COPY_G}
+         {set_plugin_var gemcolob GEM_COPY_B}
       )
       ("Overdrive"
-         {set_plugin_var gemcolodr
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgr}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrr}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyr}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbr}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolor}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodr}
-               )
-            }
-         }
-         {set_plugin_var gemcolodg
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgg}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrg}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyg}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbg}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolog}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodg}
-               )
-            }
-         }
-         {set_plugin_var gemcolodb
-            {switch $gemcopy
-               ("Green"
-                  {get_plugin_var gemcolgb}
-               )
-               ("Red"
-                  {get_plugin_var gemcolrb}
-               )
-               ("Yellow"
-                  {get_plugin_var gemcolyb}
-               )
-               ("Blue"
-                  {get_plugin_var gemcolbb}
-               )
-               ("Orange"
-                  {get_plugin_var gemcolob}
-               )
-               ("Overdrive"
-                  {get_plugin_var gemcolodb}
-               )
-            }
-         }
+         {set_plugin_var gemcolodr GEM_COPY_R}
+         {set_plugin_var gemcolodg GEM_COPY_G}
+         {set_plugin_var gemcolodb GEM_COPY_B}
+      )
+   }
+)
+
+#define OG_GEM_COPY_R
+(
+   {switch $gemcopy
+      ("Green"
+         33
+      )
+      ("Red"
+         229
+      )
+      ("Yellow"
+         202
+      )
+      ("Blue"
+         3
+      )
+      ("Orange"
+         190
+      )
+      ("Overdrive"
+         193
+      )
+   }
+)
+#define OG_GEM_COPY_G
+(
+   {switch $gemcopy
+      ("Green"
+         93
+      )
+      ("Red"
+         4
+      )
+      ("Yellow"
+         164
+      )
+      ("Blue"
+         82
+      )
+      ("Orange"
+         48
+      )
+      ("Overdrive"
+         176
+      )
+   }
+)
+#define OG_GEM_COPY_B
+(
+   {switch $gemcopy
+      ("Green"
+         2
+      )
+      ("Red"
+         8
+      )
+      ("Yellow"
+         8
+      )
+      ("Blue"
+         139
+      )
+      ("Orange"
+         5
+      )
+      ("Overdrive"
+         147
+      )
+   }
+)
+#define COPY_OG_GEM_COLORS
+(
+   {switch $gemchanged
+      ("Green"
+         {set_plugin_var gemcolgr OG_GEM_COPY_R}
+         {set_plugin_var gemcolgg OG_GEM_COPY_G}
+         {set_plugin_var gemcolgb OG_GEM_COPY_B}
+      )
+      ("Red"
+         {set_plugin_var gemcolrr OG_GEM_COPY_R}
+         {set_plugin_var gemcolrg OG_GEM_COPY_G}
+         {set_plugin_var gemcolrb OG_GEM_COPY_B}
+      )
+      ("Yellow"
+         {set_plugin_var gemcolyr OG_GEM_COPY_R}
+         {set_plugin_var gemcolyg OG_GEM_COPY_G}
+         {set_plugin_var gemcolyb OG_GEM_COPY_B}
+      )
+      ("Blue"
+         {set_plugin_var gemcolbr OG_GEM_COPY_R}
+         {set_plugin_var gemcolbg OG_GEM_COPY_G}
+         {set_plugin_var gemcolbb OG_GEM_COPY_B}
+      )
+      ("Orange"
+         {set_plugin_var gemcolor OG_GEM_COPY_R}
+         {set_plugin_var gemcolog OG_GEM_COPY_G}
+         {set_plugin_var gemcolob OG_GEM_COPY_B}
+      )
+      ("Overdrive"
+         {set_plugin_var gemcolodr OG_GEM_COPY_R}
+         {set_plugin_var gemcolodg OG_GEM_COPY_G}
+         {set_plugin_var gemcolodb OG_GEM_COPY_B}
       )
    }
 )
