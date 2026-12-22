@@ -56,4 +56,6 @@ You can now return to [**Installing**](#-installing)
 
 [DtxCS](https://github.com/InvoxiPlayGames/DtxCS) - For serializing Rock Band dtb files
 
+[forgecsv](https://github.com/InvoxiPlayGames/forgecsv) - For serializing Rock Band 4 Locale CSV files
+
 [RB4DX-Plugin](https://github.com/LlysiX/RB4DX-Plugin) - GoldHEN Plugin used for loading RB4DX flies
