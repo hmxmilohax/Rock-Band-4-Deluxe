@@ -117,6 +117,10 @@
 		{dx_file_delete "settings/controller/type/drumvox.dta"}
 		{dx_write_null_file "settings/controller/type/drum/vox.dta"}
 	}
+	{if {file_exists "settings/visuals/faststart.dta"}
+		{dx_file_delete "settings/visuals/faststart.dta"}
+		{dx_write_null_file "settings/visuals/intromovie.dta"}
+	}
 )
 
 CREATE_SETTINGS_DIRS
@@ -158,10 +162,16 @@ UPDATE_SETTINGS
 )
 
 ;delete/move files if settings don't match
-{if {&& {file_exists "settings/visuals/faststart.dta"} {dx_file_exists "ps4/ui/startup/mnemonix1.bk2"}}
+{if {&& {file_exists "settings/visuals/intromovie.dta"} {dx_file_exists "ps4/ui/startup/mnemonix1.bk2"}}
 	{if_else {dx_file_exists "ps4/ui/startup/mnemonix.bk2"}
 		{dx_file_delete "ps4/ui/startup/mnemonix1.bk2"}
 		{dx_file_rename "ps4/ui/startup/mnemonix1.bk2" "ps4/ui/startup/mnemonix.bk2"}
+	}
+}
+{if {&& {file_exists "settings/visuals/skipesrb.dta"} {dx_file_exists "ps4/ui/startup/startup1.scene_ps4"}}
+	{if_else {dx_file_exists "ps4/ui/startup/startup.scene_ps4"}
+		{dx_file_delete "ps4/ui/startup/startup1.scene_ps4"}
+		{dx_file_rename "ps4/ui/startup/startup1.scene_ps4" "ps4/ui/startup/startup.scene_ps4"}
 	}
 }
 

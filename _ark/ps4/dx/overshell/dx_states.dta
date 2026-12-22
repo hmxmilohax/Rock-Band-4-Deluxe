@@ -2009,7 +2009,8 @@
    {if_else {$this in_song}
       {$this setup_confirm_actions a 
          (
-            {if_else $faststart os_fast_start_on os_fast_start_off}
+            {if_else $intromovie os_intro_movie_off os_intro_movie_on} ;todo: more opening videos?
+            {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
             {if_else $notifycolored os_notification_icon_colored os_notification_icon_bw}
             "Run ace.dta"
          )
@@ -2018,7 +2019,8 @@
          {$this setup_confirm_actions a 
             (
                os_screensaver
-               {if_else $faststart os_fast_start_on os_fast_start_off}
+               {if_else $intromovie os_intro_movie_off os_intro_movie_on}
+               {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
                {if_else $notifycolored os_notification_icon_colored os_notification_icon_bw}
                {if_else $emucrashdetect os_emu_crash_detect_off os_emu_crash_detect_on}
                "Run ace.dta"
@@ -2027,7 +2029,8 @@
          {$this setup_confirm_actions a 
             (
                os_screensaver
-               {if_else $faststart os_fast_start_on os_fast_start_off}
+               {if_else $intromovie os_intro_movie_off os_intro_movie_on}
+               {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
                {if_else $notifycolored os_notification_icon_colored os_notification_icon_bw}
                "Run ace.dta"
             )
@@ -2038,7 +2041,8 @@
 (dxState_Extras
    (view {$this get_auto_list_view})
    (enter
-      {set $faststart {dx_file_exists "ps4/ui/startup/mnemonix.bk2"}}
+      {set $intromovie {dx_file_exists "ps4/ui/startup/mnemonix.bk2"}}
+      {set $skipesrb {dx_file_exists "ps4/ui/startup/startup.scene_ps4"}}
       {set $emucrashdetect {file_exists "settings/visuals/emucrashdetect.dta"}}
       RB4DXEXTRA_DATA
    ) 
@@ -2048,16 +2052,31 @@
          (os_screensaver
             {$this show_state dxState_ScreensaverWarn}
             {$this trigger_select_effects})
-         ((os_fast_start_on os_fast_start_off)
-            {set $faststart {! $faststart}}
-            {if_else $faststart
+         ((os_intro_movie_off os_intro_movie_on)
+            {set $intromovie {! $intromovie}}
+            {if_else $intromovie
                {do
                   {dx_file_rename "ps4/ui/startup/mnemonix1.bk2" "ps4/ui/startup/mnemonix.bk2"}
-                  {dx_write_null_file "settings/visuals/faststart.dta"}
+                  {dx_write_null_file "settings/visuals/intromovie.dta"}
                }
                {do
                   {dx_file_rename "ps4/ui/startup/mnemonix.bk2" "ps4/ui/startup/mnemonix1.bk2"}
-                  {dx_file_delete "settings/visuals/faststart.dta"}
+                  {dx_file_delete "settings/visuals/intromovie.dta"}
+               }
+            }
+            RB4DXEXTRA_DATA
+            {$this trigger_select_effects}
+         )
+         ((os_esrb_logo_off os_esrb_logo_on)
+            {set $skipesrb {! $skipesrb}}
+            {if_else $skipesrb
+               {do
+                  {dx_file_rename "ps4/ui/startup/startup1.scene_ps4" "ps4/ui/startup/startup.scene_ps4"}
+                  {dx_write_null_file "settings/visuals/skipesrb.dta"}
+               }
+               {do
+                  {dx_file_rename "ps4/ui/startup/startup.scene_ps4" "ps4/ui/startup/startup1.scene_ps4"}
+                  {dx_file_delete "settings/visuals/skipesrb.dta"}
                }
             }
             RB4DXEXTRA_DATA
