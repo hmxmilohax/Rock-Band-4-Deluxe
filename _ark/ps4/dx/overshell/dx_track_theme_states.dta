@@ -669,6 +669,7 @@
          {set_plugin_var gemcolors TRUE}
          {dx_write_null_file "settings/theme/gem/colors/enabled.dta"}
          WRITE_GEM_COLOR_DTAS
+         WRITE_SUSTAIN_TAIL_COLORS
       }
    )
    (SELECT_MSG
@@ -679,6 +680,7 @@
    )
    (on_cancel
       WRITE_GEM_COLOR_DTAS
+      WRITE_SUSTAIN_TAIL_COLORS
       {$this show_state dxState_TrackTheme}
       {$this trigger_cancel_effects}
    )

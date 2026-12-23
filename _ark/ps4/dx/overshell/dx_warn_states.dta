@@ -285,6 +285,7 @@
       {switch $list_data 
          (os_reset
             {dx_file_delete "settings/theme/gem/colors/enabled.dta"}
+            RESET_SUSTAIN_TAIL_COLORS
             {$this show_state dxState_TrackTheme}
          )
          (os_edit

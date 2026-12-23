@@ -14,6 +14,7 @@
        }
    }
 )
+
 #define SET_HIGHWAY_TEX_VAR
 (
    {set $enabledtex
@@ -48,6 +49,7 @@
       }
    }
 )
+
 #define MOVE_NOFLAMES_FILES_ON
 (
    {dx_file_delete "ps4/track/shared/fx/flash_pot/particle_smoke.bmp_ps4"}
@@ -110,6 +112,78 @@
    {write_file "data:/GoldHEN/RB4DX/settings/theme/gem/colors/odg.dta" {array ({/ {get_plugin_var gemcolodg} 255})}}
    {write_file "data:/GoldHEN/RB4DX/settings/theme/gem/colors/odb.dta" {array ({/ {get_plugin_var gemcolodb} 255})}}
 )
+#define WRITE_SUSTAIN_TAIL_COLORS
+(
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30558 {get_plugin_var gemcolgr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30554 {get_plugin_var gemcolgr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30553 {get_plugin_var gemcolgg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30557 {get_plugin_var gemcolgg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30556 {get_plugin_var gemcolgb}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30552 {get_plugin_var gemcolgb}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30578 {get_plugin_var gemcolrr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30582 {get_plugin_var gemcolrr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30577 {get_plugin_var gemcolrg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30581 {get_plugin_var gemcolrg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30576 {get_plugin_var gemcolrb}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30580 {get_plugin_var gemcolrb}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30602 {get_plugin_var gemcolyr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30606 {get_plugin_var gemcolyr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30601 {get_plugin_var gemcolyg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30605 {get_plugin_var gemcolyg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30600 {get_plugin_var gemcolyb}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30604 {get_plugin_var gemcolyb}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30630 {get_plugin_var gemcolbr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30629 {get_plugin_var gemcolbg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30628 {get_plugin_var gemcolbb}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30526 {get_plugin_var gemcolor}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30530 {get_plugin_var gemcolor}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30534 {get_plugin_var gemcolor}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30529 {get_plugin_var gemcolog}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30533 {get_plugin_var gemcolog}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30525 {get_plugin_var gemcolog}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30524 {get_plugin_var gemcolob}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30528 {get_plugin_var gemcolob}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30532 {get_plugin_var gemcolob}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30506 {get_plugin_var gemcolodr}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30505 {get_plugin_var gemcolodg}}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30504 {get_plugin_var gemcolodb}}
+)
+#define RESET_SUSTAIN_TAIL_COLORS
+(
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30554 101}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30553 163}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30552 17}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30578 242}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30577 33}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30576 50}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30602 230}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30601 210}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30600 50}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30630 28}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30629 154}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30628 195}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30526 224}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30525 119}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30524 36}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30506 254}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30505 254}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30504 254}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30530 224}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30529 118}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30528 34}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30534 224}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30533 118}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30532 34}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30558 101}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30557 163}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30556 17}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30582 242}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30581 33}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30580 50}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30606 230}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30605 210}
+   {replace_byte "/data/GoldHEN/RB4DX/ps4/track/guitar/whammy_tail.sgraph_ps4ps4" 30604 50}
+)
 
 #define ENABLE_NOGLOW
 (
@@ -128,7 +202,6 @@
    {replace_byte "/data/GoldHEN/RB4DX/ps4/track/smasher/drum_smasher_unlit.entity_ps4" 41503 114}
    {replace_byte "/data/GoldHEN/RB4DX/ps4/track/smasher/kick_drum_smasher_unlit.entity_ps4" 6060 106}
 )
-
 #define DISABLE_NOGLOW
 (
    {replace_byte "/data/GoldHEN/RB4DX/ps4/track/smasher/gem_smasher_unlit.entity_ps4" 62254 104}
@@ -154,7 +227,6 @@
    {replace_byte "/data/GoldHEN/RB4DX/ps4/track/smasher/drum_smasher_unlit.entity_ps4" 54075 99}
    {replace_byte "/data/GoldHEN/RB4DX/ps4/track/smasher/kick_drum_smasher_unlit.entity_ps4" 34856 106}
 )
-
 #define DISABLE_NO_SL_BOUNCE
 (
    {replace_byte "/data/GoldHEN/RB4DX/ps4/track/smasher/gem_smasher_unlit.entity_ps4" 86786 103}
