@@ -57,6 +57,7 @@
 ;sfx settings
 {set $nomiss {file_exists "settings/sfx/nomiss.dta"}}
 {set $nowhammyfx {file_exists "settings/sfx/nowhammyfx.dta"}}
+{set $endgamesfx {file_exists "settings/sfx/endgamesfx.dta"}}
 {set $trackmuting
    {cond
       ({file_exists "settings/sfx/trackmutingoff.dta"}
@@ -430,6 +431,8 @@ SET_PAD_BINDING_VAR
       {dx_write_null_file "settings/venue/none.dta"}
    }
 }
+
+{set_lens_flare {! {file_exists "settings/visuals/lens_flares.dta"}}}
 
 {if {&& {! {file_exists "settings/visuals/menubg.dta"}} {file_exists "settings/sfx/forcedmenumusic.dta"}}
    {dx_file_delete "ps4/fmod_banks/PS4/shell music.bank"}

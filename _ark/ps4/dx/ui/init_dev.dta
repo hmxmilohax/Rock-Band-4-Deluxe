@@ -189,6 +189,46 @@ UPDATE_SETTINGS
 	}
 }
 
+{if {&& {file_exists "settings/visuals/endgamesfx.dta"} {dx_file_exists "ps4/fmod_banks/PS4/crowd.bank"}}
+	{dx_file_delete "ps4/fmod_banks/PS4/crowd1.bank"}
+	{dx_file_rename "ps4/fmod_banks/PS4/crowd1.bank" "ps4/fmod_banks/PS4/crowd.bank"}
+}
+
+{if {file_exists "settings/visuals/volumetric_lighting.dta"}
+	{if {dx_file_exists "ps4/venue/arena/arena_standard/arena_standard.scene_ps4"}
+		{dx_file_delete "ps4/venue/arena/arena_standard/arena_standard1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/arena/arena_standard/arena_standard.scene_ps4" "ps4/venue/arena/arena_standard/arena_standard1.scene_ps4"}
+	}
+	{if {dx_file_exists "ps4/venue/big_club/big_club_arcade/big_club_arcade.scene_ps4"}
+		{dx_file_delete "ps4/venue/big_club/big_club_arcade/big_club_arcade1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/big_club/big_club_arcade/big_club_arcade.scene_ps4" "ps4/venue/big_club/big_club_arcade/big_club_arcade1.scene_ps4"}
+	}
+	{if {dx_file_exists "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd.scene_ps4"}
+		{dx_file_delete "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd.scene_ps4" "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd1.scene_ps4"}
+	}
+	{if {dx_file_exists "ps4/venue/big_club/big_club_desert/big_club_desert.scene_ps4"}
+		{dx_file_delete "ps4/venue/big_club/big_club_desert/big_club_desert1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/big_club/big_club_desert/big_club_desert.scene_ps4" "ps4/venue/big_club/big_club_desert/big_club_desert1.scene_ps4"}
+	}
+	{if {dx_file_exists "ps4/venue/big_club/big_club_gym/big_club_gym.scene_ps4"}
+		{dx_file_delete "ps4/venue/big_club/big_club_gym/big_club_gym1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/big_club/big_club_gym/big_club_gym.scene_ps4" "ps4/venue/big_club/big_club_gym/big_club_gym1.scene_ps4"}
+	}
+	{if {dx_file_exists "ps4/venue/big_club/big_club_industrial/big_club_industrial.scene_ps4"}
+		{dx_file_delete "ps4/venue/big_club/big_club_industrial/big_club_industrial1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/big_club/big_club_industrial/big_club_industrial.scene_ps4" "ps4/venue/big_club/big_club_industrial/big_club_industrial1.scene_ps4"}
+	}
+	{if {dx_file_exists "ps4/venue/big_club/big_club_standard/big_club_standard.scene_ps4"}
+		{dx_file_delete "ps4/venue/big_club/big_club_standard/big_club_standard1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/big_club/big_club_standard/big_club_standard.scene_ps4" "ps4/venue/big_club/big_club_standard/big_club_standard1.scene_ps4"}
+	}
+	{if {dx_file_exists "ps4/venue/big_club/big_club_toys/big_club_toys.scene_ps4"}
+		{dx_file_delete "ps4/venue/big_club/big_club_toys/big_club_toys1.scene_ps4"}
+	   {dx_file_rename "ps4/venue/big_club/big_club_toys/big_club_toys.scene_ps4" "ps4/venue/big_club/big_club_toys/big_club_toys1.scene_ps4"}
+	}
+}
+
 {if {&& {file_exists "settings/visuals/gemshine.dta"} {|| {dx_file_exists "ps4/track/guitar/gem_unlit1.sgraph_ps4ps4"} {dx_file_exists "ps4/track/drums/gem_cymbal_unlit1.sgraph_ps4ps4"}}}
 	{if_else {dx_file_exists "ps4/track/guitar/gem_unlit.sgraph_ps4ps4"}
 		{dx_file_delete "ps4/track/guitar/gem_unlit1.sgraph_ps4ps4"}

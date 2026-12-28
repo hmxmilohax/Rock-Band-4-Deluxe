@@ -437,6 +437,7 @@
          os_fc_sfx
          os_ingame_sfx
          os_menumusic
+         {if_else $endgamesfx os_endgame_sfx_off os_endgame_sfx_on}
          {if_else $nomiss os_miss_sounds_off os_miss_sounds_on}
          {if_else $nowhammyfx os_whammy_fx_off os_whammy_fx_on}
          {switch $trackmuting
@@ -505,6 +506,21 @@
             {if_else $nomiss
                {dx_write_null_file "settings/sfx/nomiss.dta"}
                {dx_file_delete "settings/sfx/nomiss.dta"}
+            }
+            {$this show_state dxState_DelayedEffectWarn}
+            {$this trigger_select_effects}
+         )
+         ((os_endgame_sfx_off os_endgame_sfx_on)
+            {set $endgamesfx {! $endgamesfx}}
+            {if_else $endgamesfx
+               {do
+                  {dx_file_rename "ps4/fmod_banks/PS4/crowd.bank" "ps4/fmod_banks/PS4/crowd1.bank"}
+                  {dx_write_null_file "settings/sfx/endgamesfx.dta"}
+               }
+               {do
+                  {dx_file_rename "ps4/fmod_banks/PS4/crowd1.bank" "ps4/fmod_banks/PS4/crowd.bank"}
+                  {dx_file_delete "settings/sfx/endgamesfx.dta"}
+               }
             }
             {$this show_state dxState_DelayedEffectWarn}
             {$this trigger_select_effects}
@@ -665,6 +681,8 @@
          (
             os_venue
             {if_else $60fpsbg os_venuefps_60 os_venuefps_30}
+            {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
+            {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
             {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
             {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
             {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
@@ -679,6 +697,8 @@
                os_venue
                os_resolution
                {if_else $60fpsbg os_venuefps_60 os_venuefps_30}
+               {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
+               {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
                {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
                {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
@@ -696,6 +716,8 @@
                   os_venue
                   os_resolution
                   {if_else $60fpsbg os_venuefps_60 os_venuefps_30}
+                  {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
+                  {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                   {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
                   {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
                   {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
@@ -710,6 +732,8 @@
                (
                   os_venue
                   {if_else $60fpsbg os_venuefps_60 os_venuefps_30}
+                  {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
+                  {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                   {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
                   {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
                   {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
@@ -733,6 +757,9 @@
       SONGTITLE_CHECK
       {set $menubg {dx_file_exists "ps4/ui/background/meta_background.scene_ps4"}}
       {set $nvidiaoverride {file_exists "settings/visuals/nvidiaoverride.dta"}}
+      {set $60fpsbg {file_exists "settings/visuals/60fpsbg.dta"}}
+      {set $volumetric_lighting {file_exists "settings/visuals/volumetric_lighting.dta"}}
+      {set $lens_flares {file_exists "settings/visuals/lens_flares.dta"}}
       {set $dx_cur_state vis}
       RB4DXVIS_DATA
    ) 
@@ -759,6 +786,16 @@
             }
             {$this trigger_select_effects}
          )
+         ((os_lens_flares_off os_lens_flares_on)
+            {set $lens_flares {! $lens_flares}}
+            {if_else $lens_flares
+               {dx_write_null_file "settings/visuals/lens_flares.dta"}
+               {dx_file_delete "settings/visuals/lens_flares.dta"}
+            }
+            {set_lens_flare {! {file_exists "settings/visuals/lens_flares.dta"}}}
+            RB4DXVIS_DATA
+            {$this trigger_select_effects}
+         )
          ((os_venuefps_60 os_venuefps_30)
             {set $60fpsbg {! $60fpsbg}}
             {if_else $60fpsbg
@@ -767,6 +804,38 @@
             }
             {toggle_partial_framerate}
             RB4DXVIS_DATA
+            {$this trigger_select_effects}
+         )
+         ((os_volumetric_lighting_off os_volumetric_lighting_on)
+            {set $volumetric_lighting {! $volumetric_lighting}}
+            {if_else $volumetric_lighting
+               {do
+                  {dx_file_rename "ps4/venue/arena/arena_standard/arena_standard.scene_ps4" "ps4/venue/arena/arena_standard/arena_standard1.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_arcade/big_club_arcade.scene_ps4" "ps4/venue/big_club/big_club_arcade/big_club_arcade1.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd.scene_ps4" "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd1.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_desert/big_club_desert.scene_ps4" "ps4/venue/big_club/big_club_desert/big_club_desert1.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_gym/big_club_gym.scene_ps4" "ps4/venue/big_club/big_club_gym/big_club_gym1.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_industrial/big_club_industrial.scene_ps4" "ps4/venue/big_club/big_club_industrial/big_club_industrial1.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_standard/big_club_standard.scene_ps4" "ps4/venue/big_club/big_club_standard/big_club_standard1.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_toys/big_club_toys.scene_ps4" "ps4/venue/big_club/big_club_toys/big_club_toys1.scene_ps4"}
+                  {dx_write_null_file "settings/visuals/volumetric_lighting.dta"}
+               }
+               {do
+                  {dx_file_rename "ps4/venue/arena/arena_standard/arena_standard1.scene_ps4" "ps4/venue/arena/arena_standard/arena_standard.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_arcade/big_club_arcade1.scene_ps4" "ps4/venue/big_club/big_club_arcade/big_club_arcade.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd1.scene_ps4" "ps4/venue/big_club/big_club_arcade_full_crowd/big_club_arcade_full_crowd.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_desert/big_club_desert1.scene_ps4" "ps4/venue/big_club/big_club_desert/big_club_desert.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_gym/big_club_gym1.scene_ps4" "ps4/venue/big_club/big_club_gym/big_club_gym.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_industrial/big_club_industrial1.scene_ps4" "ps4/venue/big_club/big_club_industrial/big_club_industrial.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_standard/big_club_standard1.scene_ps4" "ps4/venue/big_club/big_club_standard/big_club_standard.scene_ps4"}
+                  {dx_file_rename "ps4/venue/big_club/big_club_toys/big_club_toys1.scene_ps4" "ps4/venue/big_club/big_club_toys/big_club_toys.scene_ps4"}
+                  {dx_file_delete "settings/visuals/volumetric_lighting.dta"}
+               }
+            }
+            {if_else {$this in_song}
+               {$this show_state dxState_InGameWarn}
+               RB4DXVIS_DATA
+            }
             {$this trigger_select_effects}
          )
          ((os_camera_shake_off os_camera_shake_on)
