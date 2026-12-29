@@ -684,7 +684,7 @@
             {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
             {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
             {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
-            {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
+            {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
             {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
             os_hud_theme
             {if_else $nohud os_nohud_on os_nohud_off}
@@ -700,7 +700,7 @@
                {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
                {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
-               {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
+               {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
                {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
                os_hud_theme
                {if_else $nohud os_nohud_on os_nohud_off}
@@ -719,7 +719,7 @@
                   {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
                   {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                   {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
-                  {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
+                  {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
                   {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
                   os_hud_theme
                   {if_else $nohud os_nohud_on os_nohud_off}
@@ -735,7 +735,7 @@
                   {if_else $volumetric_lighting os_volumetric_lighting_off os_volumetric_lighting_on}
                   {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                   {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
-                  {if_else {get_plugin_var player_intros} os_player_intros_on os_player_intros_off}
+                  {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
                   {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
                   os_hud_theme
                   {if_else $nohud os_nohud_on os_nohud_off}
@@ -774,11 +774,26 @@
             {$this show_state dxState_ResolutionSelector}
             {$this trigger_select_effects}
          )
-         ((os_player_intros_on os_player_intros_off)
-            {set_plugin_var player_intros {! {get_plugin_var player_intros}}}
+         ((os_player_intros_on os_player_intros_once os_player_intros_off)
+            {unless {get_plugin_var player_intros_once}
+               {set_plugin_var player_intros {! {get_plugin_var player_intros}}}
+            }
             {if_else {get_plugin_var player_intros}
                {dx_write_null_file "settings/visuals/playerintros.dta"}
-               {dx_file_delete "settings/visuals/playerintros.dta"}
+               {do
+                  {dx_file_delete "settings/visuals/playerintros.dta"}
+                  {if_else {get_plugin_var player_intros_once}
+                     {do
+                        {set_plugin_var player_intros_once FALSE}
+                        {dx_file_delete "settings/visuals/playerintrosonce.dta"}
+                     }
+                     {do
+                        {set_plugin_var player_intros_once TRUE}
+                        {dx_write_null_file "settings/visuals/playerintrosonce.dta"}
+                        {set_plugin_var player_intro_played FALSE}
+                     }
+                  }
+               }
             }
             {if_else {$this in_song}
                {$this show_state dxState_InGameWarn}

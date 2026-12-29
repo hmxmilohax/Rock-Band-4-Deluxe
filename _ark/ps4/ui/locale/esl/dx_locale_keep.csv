@@ -142,6 +142,7 @@
 "os_all_offsets_vanilla","[REVERTIR VALORES]","","","",""
 "os_all_offsets_custom_optimal","[AJUSTAR PARA INST. MODIFICADOS]","","","",""
 "os_player_intros_on","Animación de entrada: Sí","","","",""
+"os_player_intros_once","Player Intro Animations: ONCE","","","",""
 "os_player_intros_off","Animación de entrada: No","","","",""
 "os_emu_crash_detect_on","GPU Driver Crash Detection: ON","","","",""
 "os_emu_crash_detect_off","GPU Driver Crash Detection: OFF","","","",""
