@@ -33,6 +33,7 @@
       {switch $list_data 
          (overshell_confirm_yes
             {dx_write_null_file "settings/emu_override.dta"}
+            {reload_venues}
             {$this show_state dxState_DelayedEffectWarn}
          )
          (overshell_confirm_no
