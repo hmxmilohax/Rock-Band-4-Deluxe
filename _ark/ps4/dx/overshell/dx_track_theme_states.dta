@@ -15,10 +15,7 @@
          }
       }
       {push_back $dxsettings "Solo Box"}
-      {push_back $dxsettings "Score"}
       {push_back $dxsettings "Countdown"}
-      {push_back $dxsettings "Stars"}
-      {push_back $dxsettings "Crowd Meter"}
       {push_back $dxsettings {if_else $noshine "Highway Shine: OFF" "Highway Shine: ON"}}
       {push_back $dxsettings {if_else $gemshine "Gem Shine: OFF" "Gem Shine: ON"}}
       {push_back $dxsettings {if_else {get_plugin_var gemcolors} "Custom Gem Colors: ON" "Custom Gem Colors: OFF"}}
@@ -35,7 +32,7 @@
       {set $gemshine {dx_file_exists "ps4/track/guitar/gem_unlit.sgraph_ps4ps4"}}
       {set_plugin_var gemcolors {file_exists "settings/theme/gem/colors/enabled.dta"}}
       {set $norails {dx_file_exists "ps4/track/smasher/fretboard.fbx++mesh++fretboard_rails_ps4"}}
-      {set $dx_cur_state thm}
+      {set $dx_cur_state trkthm}
       RB4DXTHM_DATA
       {set $slider_selected FALSE}
       {$this setup_tooltip kAction_Option os_reset} ;41 char limit
@@ -131,20 +128,8 @@
             {$this show_state dxState_SoloBoxTexSelector}
             {$this trigger_select_effects}
          )
-         ("Score"
-            {$this show_state dxState_ScoreTexSelector}
-            {$this trigger_select_effects}
-         )
          ("Countdown"
             {$this show_state dxState_CountdownTexSelector}
-            {$this trigger_select_effects}
-         )
-         ("Stars"
-            {$this show_state dxState_StarsTexSelector}
-            {$this trigger_select_effects}
-         )
-         ("Crowd Meter"
-            {$this show_state dxState_CrowdMeterTexSelector}
             {$this trigger_select_effects}
          )
          ("Custom Gem Colors: ON"
@@ -353,6 +338,7 @@
             {if_else $slider_selected
                {do
                   {set $slider_selected FALSE}
+                  {$this hide_tooltip}
                   {$this trigger_cancel_effects}
                }
                {do
@@ -746,12 +732,12 @@
       {dx_file_copy {sprint "ps4/dx/custom_textures/score/" $list_data ".png_ps4"} "ps4/ui/game/textures/frame_e_ui.png_ps4"}
       {if_else {$this in_song}
          {$this show_state dxState_InGameWarn}
-         {$this show_state dxState_TrackTheme}
+         {$this show_state dxState_HUDElements}
       }
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_TrackTheme}
+      {$this show_state dxState_HUDElements}
       {$this trigger_cancel_effects}
    )
 )
@@ -822,12 +808,12 @@
       ;}
       {if_else {$this in_song}
          {$this show_state dxState_InGameWarn}
-         {$this show_state dxState_TrackTheme}
+         {$this show_state dxState_HUDElements}
       }
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_TrackTheme}
+      {$this show_state dxState_HUDElements}
       {$this trigger_cancel_effects}
    )
 )
@@ -846,12 +832,12 @@
       {dx_file_copy {sprint "ps4/dx/custom_textures/crowd meter/" $list_data ".png_ps4"} "ps4/ui/textures/crowd_meter_ui.png_ps4"}
       {if_else {$this in_song}
          {$this show_state dxState_InGameWarn}
-         {$this show_state dxState_TrackTheme}
+         {$this show_state dxState_HUDElements}
       }
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_TrackTheme}
+      {$this show_state dxState_HUDElements}
       {$this trigger_cancel_effects}
    )
 )

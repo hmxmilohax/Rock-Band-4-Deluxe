@@ -15,8 +15,8 @@
    }
    {push_back $dxsettings os_gameplay}
    {push_back $dxsettings os_sfx}
-   {push_back $dxsettings os_visual}
-   {push_back $dxsettings os_track}
+   {push_back $dxsettings os_graphics}
+   {push_back $dxsettings os_theme}
    {if {! {$this in_song}}
       {push_back $dxsettings os_controller}
    }
@@ -60,12 +60,12 @@
             {$this show_state dxState_SFXSettings}
             {$this trigger_select_effects}
          )
-         (os_visual
+         (os_graphics
             {$this show_state dxState_VisSettings}
             {$this trigger_select_effects}
          )
-         (os_track
-            {$this show_state dxState_TrkSettings}
+         (os_theme
+            {$this show_state dxState_Theme}
             {$this trigger_select_effects}
          )
          (os_controller
@@ -146,6 +146,7 @@
                   {if {$this in_song}
                      {$this show_state dxState_InGameWarn}
                   }
+                  {$this hide_tooltip}
                   {$this trigger_cancel_effects}
                }
                {do
@@ -661,7 +662,7 @@
    )
 )
 
-;Visual Settings
+;Visual Settings (now called graphics)
 #define RB4DXVIS_DATA
 (
    {if_else {$this in_song}
@@ -673,9 +674,10 @@
             {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
             {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
             {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
-            os_hud_theme
+            {if_else $noaa os_track_aa_off os_track_aa_on}
             {if_else $nohud os_nohud_on os_nohud_off}
-            os_menu_themer
+            {if_else $intromovie os_intro_movie_off os_intro_movie_on} ;todo: more opening videos?
+            {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
          )
       }
       {if_else {is_emu}
@@ -688,9 +690,10 @@
                {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
                {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
-               os_hud_theme
+               {if_else $noaa os_track_aa_off os_track_aa_on}
                {if_else $nohud os_nohud_on os_nohud_off}
-               os_menu_themer
+               {if_else $intromovie os_intro_movie_off os_intro_movie_on} ;todo: more opening videos?
+               {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
                {if_else $nvidiaoverride os_gpu_crash_fix_on os_gpu_crash_fix_off}
                {if_else $menubg os_static_menu_bg_on os_static_menu_bg_off}
             )
@@ -705,9 +708,10 @@
                   {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                   {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
                   {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
-                  os_hud_theme
+                  {if_else $noaa os_track_aa_off os_track_aa_on}
                   {if_else $nohud os_nohud_on os_nohud_off}
-                  os_menu_themer
+                  {if_else $intromovie os_intro_movie_off os_intro_movie_on} ;todo: more opening videos?
+                  {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
                   {if_else $menubg os_static_menu_bg_on os_static_menu_bg_off}
                )
             }
@@ -719,9 +723,10 @@
                   {if_else $lens_flares os_lens_flares_off os_lens_flares_on}
                   {if_else {get_plugin_var noshake} os_camera_shake_off os_camera_shake_on}
                   {if_else {get_plugin_var player_intros} os_player_intros_on {if_else {get_plugin_var player_intros_once} os_player_intros_once os_player_intros_off}}
-                  os_hud_theme
+                  {if_else $noaa os_track_aa_off os_track_aa_on}
                   {if_else $nohud os_nohud_on os_nohud_off}
-                  os_menu_themer
+                  {if_else $intromovie os_intro_movie_off os_intro_movie_on} ;todo: more opening videos?
+                  {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
                   {if_else $menubg os_static_menu_bg_on os_static_menu_bg_off}
                )
             }
@@ -732,6 +737,9 @@
 (dxState_VisSettings
    (view {$this get_auto_list_view}) 
    (enter
+      {set $noaa {dx_file_exists "ps4/shared/scene/antialias.scene_ps4"}}
+      {set $intromovie {dx_file_exists "ps4/ui/startup/mnemonix.bk2"}}
+      {set $skipesrb {dx_file_exists "ps4/ui/startup/startup.scene_ps4"}}
       {set $nohud {dx_file_exists "ps4/ui/game/game.layout_ps4"}}
       {set $songtitle {dx_file_exists "ps4/ui/game/song_artist_overlay.entity_ps4"}}
       SONGTITLE_CHECK
@@ -746,6 +754,48 @@
    (SELECT_MSG 
       {local $list_data {($objId UIListCom) get_data_in_column token}}  
       {switch $list_data 
+         ((os_track_aa_off os_track_aa_on)
+            {set $noaa {! $noaa}}
+            {if_else $noaa
+               {dx_write_null_file "ps4/shared/scene/antialias.scene_ps4"}
+               {dx_file_delete "ps4/shared/scene/antialias.scene_ps4"}
+            }
+            {if_else {$this in_song}
+               {$this show_state dxState_InGameWarn}
+               RB4DXTRK_DATA
+            }
+            {$this trigger_select_effects}
+         )
+         ((os_intro_movie_off os_intro_movie_on)
+            {set $intromovie {! $intromovie}}
+            {if_else $intromovie
+               {do
+                  {dx_file_rename "ps4/ui/startup/mnemonix1.bk2" "ps4/ui/startup/mnemonix.bk2"}
+                  {dx_write_null_file "settings/visuals/intromovie.dta"}
+               }
+               {do
+                  {dx_file_rename "ps4/ui/startup/mnemonix.bk2" "ps4/ui/startup/mnemonix1.bk2"}
+                  {dx_file_delete "settings/visuals/intromovie.dta"}
+               }
+            }
+            RB4DXEXTRA_DATA
+            {$this trigger_select_effects}
+         )
+         ((os_esrb_logo_off os_esrb_logo_on)
+            {set $skipesrb {! $skipesrb}}
+            {if_else $skipesrb
+               {do
+                  {dx_file_rename "ps4/ui/startup/startup1.scene_ps4" "ps4/ui/startup/startup.scene_ps4"}
+                  {dx_write_null_file "settings/visuals/skipesrb.dta"}
+               }
+               {do
+                  {dx_file_rename "ps4/ui/startup/startup.scene_ps4" "ps4/ui/startup/startup1.scene_ps4"}
+                  {dx_file_delete "settings/visuals/skipesrb.dta"}
+               }
+            }
+            RB4DXEXTRA_DATA
+            {$this trigger_select_effects}
+         )
          (os_venue
             {$this show_state dxState_VenueSelector}
             {$this trigger_select_effects}
@@ -842,9 +892,6 @@
             RB4DXVIS_DATA
             {$this trigger_select_effects}
          )
-         (os_hud_theme
-            {$this show_state dxState_HUDElements}
-         )
          ((os_gpu_crash_fix_on os_gpu_crash_fix_off)
             {set $nvidiaoverride {! $nvidiaoverride}}
             {if_else $nvidiaoverride
@@ -880,10 +927,6 @@
          )
          (os_static_menu_bg_off
             {$this show_state dxState_StaticMenuBackgroudSelector}
-            {$this trigger_select_effects}
-         )
-         (os_menu_themer
-            {$this show_state dxState_MenuTheme}
             {$this trigger_select_effects}
          )
       }
@@ -1067,7 +1110,11 @@
       (
          {if_else $noui os_hud_vis_never os_hud_vis_default}
          {if_else $crowdmeter os_crowdmeter_off os_crowdmeter_on}
+         os_crowdmeter_tex
+         {if_else $micwarn os_mic_warn_on os_mic_warn_off}
          os_score_pos
+         os_score_tex
+         os_stars_tex
          os_solo_pos
          os_vox_solo_pos
          os_countdown_pos
@@ -1081,6 +1128,7 @@
    (view {$this get_auto_list_view}) 
    (enter
       {set $dx_cur_state hud}
+      {set $micwarn {file_exists "settings/visuals/micwarn.dta"}}
       {set $noui {file_exists "settings/visuals/noui.dta"}}
       {set $crowdmeter {dx_file_exists "ps4/ui/game/crowd_meter.entity_ps4"}}
       RB4DXHUD_DATA
@@ -1109,6 +1157,21 @@
                RB4DXHUD_DATA
             }
          )
+         ((os_mic_warn_on os_mic_warn_off)
+            {set $micwarn {! $micwarn}}
+            {if {! {dx_file_exists "ps4/ui/game/hud0.scene_ps4"}}
+               {write_score_file $scoreposx $scoreposz $scoreposy $micwarn}
+            }
+            {if_else $micwarn
+               {dx_write_null_file "settings/visuals/micwarn.dta"}
+               {dx_file_delete "settings/visuals/micwarn.dta"}
+            }
+            {if_else {$this in_song}
+               {$this show_state dxState_InGameWarn}
+               RB4DXHUD_DATA
+            }
+            {$this trigger_select_effects}
+         )
          ((os_crowdmeter_on os_crowdmeter_off)
             {set $crowdmeter {! $crowdmeter}}
             {if_else $crowdmeter
@@ -1123,8 +1186,12 @@
             }
             {if_else {$this in_song}
                {$this show_state dxState_InGameWarn}
-               RB4DXVIS_DATA
+               RB4DXHUD_DATA
             }
+            {$this trigger_select_effects}
+         )
+         (os_crowdmeter_tex
+            {$this show_state dxState_CrowdMeterTexSelector}
             {$this trigger_select_effects}
          )
          (os_score_pos
@@ -1153,11 +1220,19 @@
          (os_button_prompts
             {$this show_state dxState_ButtonPromptsTexSelector}
          )
+         (os_score_tex
+            {$this show_state dxState_ScoreTexSelector}
+            {$this trigger_select_effects}
+         )
+         (os_stars_tex
+            {$this show_state dxState_StarsTexSelector}
+            {$this trigger_select_effects}
+         )
       }
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_VisSettings}
+      {$this show_state dxState_Theme}
       {$this trigger_cancel_effects}
    )
 )
@@ -1503,7 +1578,7 @@
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_VisSettings}
+      {$this show_state dxState_Theme}
       {$this trigger_cancel_effects}
    )
 )
@@ -1515,8 +1590,6 @@
       {set $dxsettings {array ()}}
       {push_back $dxsettings "Track Theme"}
       {push_back $dxsettings "Note Hit Effects"}
-      {push_back $dxsettings {if_else $noaa "Track Antialiasing: OFF" "Track Antialiasing: ON"}}
-      {push_back $dxsettings {if_else $micwarn "Hide Mic Warning: ON" "Hide Mic Warning: OFF"}}
       {push_back $dxsettings {if_else $streakfx "Max Multiplier Effects: OFF" "Max Multiplier Effects: ON"}}
       {push_back $dxsettings {if_else $hwbounce "Track Bounce: OFF" "Track Bounce: ON"}}
       {push_back $dxsettings "Custom Track Angle"}
@@ -1537,8 +1610,6 @@
 (dxState_TrkSettings
    (view {$this get_auto_list_view}) 
    (enter
-      {set $noaa {dx_file_exists "ps4/shared/scene/antialias.scene_ps4"}}
-      {set $micwarn {file_exists "settings/visuals/micwarn.dta"}}
       {set $streakfx {file_exists "settings/visuals/streakfx.dta"}}
       {set $hwbounce {file_exists "settings/visuals/hwbounce.dta"}}
       {set $dx_cur_state trk}
@@ -1553,33 +1624,6 @@
          )
          ("Note Hit Effects"
             {$this show_state dxState_HitFXSettings}
-            {$this trigger_select_effects}
-         )
-         (("Track Antialiasing: OFF" "Track Antialiasing: ON")
-            {set $noaa {! $noaa}}
-            {if_else $noaa
-               {dx_write_null_file "ps4/shared/scene/antialias.scene_ps4"}
-               {dx_file_delete "ps4/shared/scene/antialias.scene_ps4"}
-            }
-            {if_else {$this in_song}
-               {$this show_state dxState_InGameWarn}
-               RB4DXTRK_DATA
-            }
-            {$this trigger_select_effects}
-         )
-         (("Hide Mic Warning: ON" "Hide Mic Warning: OFF")
-            {set $micwarn {! $micwarn}}
-            {if {! {dx_file_exists "ps4/ui/game/hud0.scene_ps4"}}
-               {write_score_file $scoreposx $scoreposz $scoreposy $micwarn}
-            }
-            {if_else $micwarn
-               {dx_write_null_file "settings/visuals/micwarn.dta"}
-               {dx_file_delete "settings/visuals/micwarn.dta"}
-            }
-            {if_else {$this in_song}
-               {$this show_state dxState_InGameWarn}
-               RB4DXTRK_DATA
-            }
             {$this trigger_select_effects}
          )
          (("Max Multiplier Effects: ON" "Max Multiplier Effects: OFF")
@@ -1666,7 +1710,7 @@
             {set $setting_focus FALSE}
             {switch $slider_type
                (track_curve
-                  {if_else {== $list_data {if_else $trackangle "Custom Track Angle: ON" "Custom Track Angle: OFF"}} ;up
+                  {if_else {== $list_data "Custom Track Angle"} ;up
                      {unless {< {- $track_curve 0.05} 0.45}
                         {set $track_curve {- $track_curve 0.05}}
                      }
@@ -1693,12 +1737,12 @@
                   }
                   RB4DXTRK_DATA
                   {set $setting_focus TRUE}
-                  {$ui_list set_focus_by_data dx_index 8}
+                  {$ui_list set_focus_by_data dx_index 6}
                )
             }
          }
          {if {== $list_data "  "}
-            {$ui_list set_focus_by_data dx_index 8}
+            {$ui_list set_focus_by_data dx_index 6}
          }
       }
    )
@@ -1750,6 +1794,7 @@
             {if_else $slider_selected
                {do
                   {set $slider_selected FALSE}
+                  {$this hide_tooltip}
                   {$this trigger_cancel_effects}
                }
                {do
@@ -1798,7 +1843,7 @@
                   {foreach $offset (273 689 741 1001 1209 1469 1521 1833 2041 2301 2613 2665 2717 2769 3029 3341 3601 3913 4173 4225 4381)
                      {replace_float "/data/GoldHEN/RB4DX/ps4/track/smasher/fretboard.fbx++mesh++fretboard_ps4" $offset $hwmeshy3}
                   }
-                  {$this show_state dxState_DeluxeSettings}
+                  {$this show_state dxState_Theme}
                   {$this trigger_cancel_effects}
                }
             }
@@ -1974,8 +2019,6 @@
    {if_else {$this in_song}
       {$this setup_confirm_actions a 
          (
-            {if_else $intromovie os_intro_movie_off os_intro_movie_on} ;todo: more opening videos?
-            {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
             {if_else $notifycolored os_notification_icon_colored os_notification_icon_bw}
             os_pad_mapping
             "Run ace.dta"
@@ -1985,8 +2028,6 @@
          {$this setup_confirm_actions a 
             (
                os_screensaver
-               {if_else $intromovie os_intro_movie_off os_intro_movie_on}
-               {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
                {if_else $notifycolored os_notification_icon_colored os_notification_icon_bw}
                {if_else {get_plugin_var origininsongsel} os_source_in_song_select_on os_source_in_song_select_off}
                {if_else $emucrashdetect os_emu_crash_detect_off os_emu_crash_detect_on}
@@ -1997,8 +2038,6 @@
          {$this setup_confirm_actions a 
             (
                os_screensaver
-               {if_else $intromovie os_intro_movie_off os_intro_movie_on}
-               {if_else $skipesrb os_esrb_logo_off os_esrb_logo_on}
                {if_else $notifycolored os_notification_icon_colored os_notification_icon_bw}
                {if_else {get_plugin_var origininsongsel} os_source_in_song_select_on os_source_in_song_select_off}
                os_pad_mapping
@@ -2011,8 +2050,6 @@
 (dxState_Extras
    (view {$this get_auto_list_view})
    (enter
-      {set $intromovie {dx_file_exists "ps4/ui/startup/mnemonix.bk2"}}
-      {set $skipesrb {dx_file_exists "ps4/ui/startup/startup.scene_ps4"}}
       {set $emucrashdetect {file_exists "settings/visuals/emucrashdetect.dta"}}
       RB4DXEXTRA_DATA
    ) 
@@ -2026,36 +2063,6 @@
          (os_screensaver
             {$this show_state dxState_ScreensaverWarn}
             {$this trigger_select_effects})
-         ((os_intro_movie_off os_intro_movie_on)
-            {set $intromovie {! $intromovie}}
-            {if_else $intromovie
-               {do
-                  {dx_file_rename "ps4/ui/startup/mnemonix1.bk2" "ps4/ui/startup/mnemonix.bk2"}
-                  {dx_write_null_file "settings/visuals/intromovie.dta"}
-               }
-               {do
-                  {dx_file_rename "ps4/ui/startup/mnemonix.bk2" "ps4/ui/startup/mnemonix1.bk2"}
-                  {dx_file_delete "settings/visuals/intromovie.dta"}
-               }
-            }
-            RB4DXEXTRA_DATA
-            {$this trigger_select_effects}
-         )
-         ((os_esrb_logo_off os_esrb_logo_on)
-            {set $skipesrb {! $skipesrb}}
-            {if_else $skipesrb
-               {do
-                  {dx_file_rename "ps4/ui/startup/startup1.scene_ps4" "ps4/ui/startup/startup.scene_ps4"}
-                  {dx_write_null_file "settings/visuals/skipesrb.dta"}
-               }
-               {do
-                  {dx_file_rename "ps4/ui/startup/startup.scene_ps4" "ps4/ui/startup/startup1.scene_ps4"}
-                  {dx_file_delete "settings/visuals/skipesrb.dta"}
-               }
-            }
-            RB4DXEXTRA_DATA
-            {$this trigger_select_effects}
-         )
          ((os_notification_icon_colored os_notification_icon_bw)
             {set $notifycolored {! $notifycolored}}
             {if_else $notifycolored
@@ -2088,6 +2095,36 @@
             {$this trigger_select_effects}
          )
       }
+   ) 
+   (on_cancel 
+      {$this show_state dxState_DeluxeSettings}
+      {$this trigger_cancel_effects}
+   )
+)
+
+;Theme
+(dxState_Theme
+   (view {$this get_auto_list_view})
+   (enter
+      {set $dx_cur_state thm}
+      {$this setup_confirm_actions a 
+         (os_track os_hud_theme os_menu_theme)
+      }
+   ) 
+   (SELECT_MSG 
+      {local $list_data {($objId UIListCom) get_data_in_column token}}  
+      {switch $list_data
+         (os_hud_theme
+            {$this show_state dxState_HUDElements}
+         )
+         (os_menu_theme
+            {$this show_state dxState_MenuTheme}
+         )
+         (os_track
+            {$this show_state dxState_TrkSettings}
+         )
+      }
+      {$this trigger_select_effects}
    ) 
    (on_cancel 
       {$this show_state dxState_DeluxeSettings}

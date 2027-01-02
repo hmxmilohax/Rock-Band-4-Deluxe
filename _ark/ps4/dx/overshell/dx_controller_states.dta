@@ -258,6 +258,7 @@
             {if_else $slider_selected
                {do
                   {set $slider_selected FALSE}
+                  {$this hide_tooltip}
                   {$this trigger_cancel_effects}
                }
                {do

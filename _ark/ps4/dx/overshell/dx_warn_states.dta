@@ -71,8 +71,11 @@
          (trk
             {$this show_state dxState_TrkSettings}
          )
-         (thm
+         (trkthm
             {$this show_state dxState_TrackTheme}
+         )
+         (thm
+            {$this show_state dxState_Theme}
          )
          (sfx
             {$this show_state dxState_SFXSettings}
@@ -98,8 +101,11 @@
          (trk
             {$this show_state dxState_TrkSettings}
          )
-         (thm
+         (trkthm
             {$this show_state dxState_TrackTheme}
+         )
+         (thm
+            {$this show_state dxState_Theme}
          )
          (sfx
             {$this show_state dxState_SFXSettings}
@@ -156,7 +162,7 @@
          (hitfx
             {$this show_state dxState_HitFXSettings}
          )
-         (thm
+         (trkthm
             {$this show_state dxState_TrackTheme}
          )
          (sfx
@@ -188,7 +194,7 @@
          (hitfx
             {$this show_state dxState_HitFXSettings}
          )
-         (thm
+         (trkthm
             {$this show_state dxState_TrackTheme}
          )
          (sfx
