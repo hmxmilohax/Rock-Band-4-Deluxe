@@ -41,7 +41,7 @@
             {dx_write_null_file "settings/visuals/menubg.dta"}
             DELETE_INVALID_VENUE_DTAS
             {dx_write_null_file "settings/venue/none.dta"}
-            {$this show_state dxState_DeluxeSettings}
+            {$this show_state dxState_VisSettings}
          )
       }
       {$this trigger_select_effects}
@@ -51,7 +51,7 @@
       {dx_write_null_file "settings/visuals/menubg.dta"}
       DELETE_INVALID_VENUE_DTAS
       {dx_write_null_file "settings/venue/none.dta"}
-      {$this show_state dxState_DeluxeSettings}
+      {$this show_state dxState_VisSettings}
       {$this trigger_cancel_effects}
    )
 )
@@ -336,7 +336,7 @@
       {$this trigger_select_effects}
    )
    (on_cancel 
-      {$this show_state dxState_TrackTheme}
+      {$this show_state dxState_VisSettings}
       {$this trigger_cancel_effects}
    )
 )
