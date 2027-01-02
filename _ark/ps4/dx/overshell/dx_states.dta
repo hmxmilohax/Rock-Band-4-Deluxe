@@ -1472,7 +1472,11 @@
             {$this show_state dxState_EmuWarn}
             {do
                {dx_file_delete "ps4/ui/shared/fake_bg_ui.bmp_ps4"}
-               {$this show_state dxState_DelayedEffectWarn}
+               {reload_venues}
+               {if_else {$this in_song}
+                  {$this show_state dxState_InGameWarn}
+                  {$this show_state dxState_VisSettings}
+               }
             }
          }
       }
@@ -1496,18 +1500,13 @@
       {local $list_data {($objId UIListCom) get_data_in_column token}}
       {if {dx_file_exists "ps4/ui/shared/fake_bg_ui.bmp_ps4"}
          {dx_file_delete "ps4/ui/shared/fake_bg_ui.bmp_ps4"}
-         {dx_write_null_file "settings/venue/none.dta"}
       }
       {dx_file_copy {sprint "ps4/dx/custom_textures/backgrounds/" $list_data ".png_ps4"} "ps4/ui/shared/fake_bg_ui.bmp_ps4"}
-      {if_else {file_exists "settings/venue/none.dta"}
-         {if_else {$this in_song}
-            {$this show_state dxState_InGameWarn}
-            {$this show_state dxState_VisSettings}
-         }
-         {do
-            {dx_write_null_file "settings/venue/none.dta"}
-            {$this show_state dxState_DelayedEffectWarn}
-         }
+      {dx_write_null_file "settings/venue/none.dta"}
+      {reload_venues}
+      {if_else {$this in_song}
+         {$this show_state dxState_InGameWarn}
+         {$this show_state dxState_VisSettings}
       }
       {$this trigger_select_effects}
    )

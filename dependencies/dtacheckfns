@@ -28,3 +28,4 @@ dx_file_exists 1 1
 dx_file_rename 2 2
 dx_write_file 2 2
 dx_write_null_file 1 1
+reload_venues 0 0
