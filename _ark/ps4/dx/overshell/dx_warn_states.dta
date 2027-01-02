@@ -77,6 +77,9 @@
          (sfx
             {$this show_state dxState_SFXSettings}
          )
+         (controller
+            {$this show_state dxState_ControllerSettings}
+         )
          (hud
             {$this show_state dxState_HUDElements}
          )
@@ -100,6 +103,9 @@
          )
          (sfx
             {$this show_state dxState_SFXSettings}
+         )
+         (controller
+            {$this show_state dxState_ControllerSettings}
          )
          (hud
             {$this show_state dxState_HUDElements}

@@ -1,13 +1,19 @@
+#define RB4DXCONTROLLER_DATA
+(
+   {$this setup_confirm_actions a 
+      (
+         os_instrumentswap
+         {if_else $tiltsens os_tiltsens_on os_tiltsens_off}
+         {if_else {file_exists "settings/controller/additionalparts.dta"} os_additional_parts_on os_additional_parts_off}
+      )
+   }
+)
+
 (dxState_ControllerSettings
    (view {$this get_auto_list_view}) 
    (enter
-      {$this setup_confirm_actions a 
-         (
-            os_instrumentswap
-            os_pad_mapping
-            {if_else {file_exists "settings/controller/additionalparts.dta"} os_additional_parts_on os_additional_parts_off}
-         )
-      }
+      {set $dx_cur_state controller}
+      RB4DXCONTROLLER_DATA
    ) 
    (SELECT_MSG 
       {local $list_data {($objId UIListCom)get_data_in_column token}}  
@@ -15,18 +21,17 @@
          (os_instrumentswap
             {$this show_state dxState_SlotOverride}
          )
-         (os_pad_mapping
-            {$this show_state dxState_BindingOverride}
+         ((os_tiltsens_on os_tiltsens_off)
+            {set $tiltsens {! $tiltsens}}
+            {if_else $tiltsens
+               {dx_write_null_file "settings/gameplay/tiltsens.dta"}
+               {dx_file_delete "settings/gameplay/tiltsens.dta"}
+            }
+            {$this show_state dxState_DelayedEffectWarn}
          )
          (os_additional_parts_on
             {dx_file_delete "settings/controller/additionalparts.dta"}
-            {$this setup_confirm_actions a 
-               (
-                  os_instrumentswap
-                  os_pad_mapping
-                  {if_else {file_exists "settings/controller/additionalparts.dta"} os_additional_parts_on os_additional_parts_off}
-               )
-            }
+            RB4DXCONTROLLER_DATA
          )
          (os_additional_parts_off
             {dx_write_null_file "settings/controller/additionalparts.dta"}
@@ -309,11 +314,11 @@
       SET_PAD_BINDING_VAR
       SET_PAD_BINDING_HOOK
       {$overshell update_all}
-      {$this show_state dxState_ControllerSettings}
+      {$this show_state dxState_Extras}
       {$this trigger_select_effects}
    ) 
    (on_cancel 
-      {$this show_state dxState_ControllerSettings}
+      {$this show_state dxState_Extras}
       {$this trigger_cancel_effects}
    )
 )
